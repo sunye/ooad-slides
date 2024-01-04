@@ -15,10 +15,8 @@ SLIDE_TARGETS := $(patsubst $(SLIDE_DIR)/%.adoc, $(SITE_DIR)/%.html, $(SLIDE_SOU
 
 $(SITE_DIR)/%.html: $(SLIDE_DIR)/%.adoc 
 	@echo '[Generating Reveal.js website]'
-	
 	bundle exec asciidoctor-revealjs \
 		-r asciidoctor-diagram \
-		-r asciidoctor-chart \
 		-o $@ $<
 
 $(BOOK_DIR)/book.pdf: src/book/asciidoc/book.adoc

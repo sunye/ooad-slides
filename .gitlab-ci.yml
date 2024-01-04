@@ -1,4 +1,4 @@
-image: docker-registry.univ-nantes.fr/sunye-g/docker-asciidoctor-revealjs
+image: docker-registry.univ-nantes.fr/sunye-g/docker-asciidoctor-revealjs:latest
 
 stages:
   - build
@@ -10,7 +10,7 @@ build:
     - make slides
   artifacts:
     paths:
-      - target
+      - target/site
 
 pages:
   stage: deploy
