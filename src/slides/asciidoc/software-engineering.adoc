@@ -1,6 +1,4 @@
-include::../common/commons.adoc[]
-
-
+include::./includes/commons.adoc[]
 = Software Engineering: A Brief Introduction
 Gerson Sunyé <gerson.sunye@univ-nantes.fr>
 

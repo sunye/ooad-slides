@@ -1,4 +1,4 @@
-include::../common/commons.adoc[]
+include::./includes/commons.adoc[]
 = Effective Use Cases
 
 [.subtitle]

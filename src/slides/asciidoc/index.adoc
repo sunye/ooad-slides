@@ -1,5 +1,4 @@
-include::../common/commons.adoc[]
-
+include::./includes/commons.adoc[]
 = Domain Analysis and Software Requirements
 Gerson Sunyé <gerson.sunye@univ-nantes.fr>
 
