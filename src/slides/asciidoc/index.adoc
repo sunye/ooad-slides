@@ -1,0 +1,53 @@
+include::../common/commons.adoc[]
+
+= Domain Analysis and Software Requirements
+Gerson Sunyé <gerson.sunye@univ-nantes.fr>
+
+[.vspace-30]
+
+[.institution]
+University of Nantes – LS2N, France
+
+
+== About this Lecture
+
+The slides sources from this presentation are available on https://gitlab.univ-nantes.fr/naomod/ooad/slides[GitLab].
+
+You can contact me at {email} and follow me on https://twitter.com/sunye[Twitter].
+
+== License
+
+This work is licensed under a http://creativecommons.org/licenses/by-nc/4.0/[Creative Commons Attribution-NonCommercial 4.0 International License].
+
+.Creative Commons License
+[link=http://creativecommons.org/licenses/by-nc/4.0/]
+image::https://i.creativecommons.org/l/by-nc/4.0/88x31.png[]
+
+
+[.columns]
+== Organization
+
+[.column.is-one-third]
+--
+.Introduction
+* link:software-engineering.html[Brief Introduction to Software Engineering]
+
+.Techniques
+* link:effective-usecases.html[Effective Use Cases]
+* link:https://naomod.univ-nantes.io/patterns/#/[Software Patterns]
+* link:frameworks.html[Application Frameworks]
+--
+
+[.column.is-one-third]
+--
+.Activities:
+* link:domain-analysis.html[Domain Analysis]
+* link:requirement-engineering.html[Requirements]
+--
+
+[.column.is-one-third]
+--
+.Notations
+* UML
+* link:https://sunye.github.io/ocl/[OCL]
+--

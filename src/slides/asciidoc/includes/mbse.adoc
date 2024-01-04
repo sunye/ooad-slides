@@ -1,0 +1,153 @@
+== How to Master the Complexity of Modern Software?
+
+- *Main Principles*: Abstraction, Reuse (among others)
+- *Techniques*: Modeling, Separation of Concerns
+
+[.columns.is-vcentered]
+== Modeling in Science & Engineering
+
+[.column.is-one-half]
+--
+* A Model is a simplified representation of an aspect of the World for a specific purpose.
+* Specificity of Engineering: Model something inexistent (in order to build it).
+--
+
+[.column.is-one-half]
+--
+image::modeling-world.png[width=120%, align=center]
+--
+
+[.columns]
+== Why Model?
+
+[.column.is-two-thirds]
+--
+* *To think*: Understand, Clarify, Describe
+* *To communicate*: Graphical representation, document generation.
+* *To automate the development*: Code generation, Quality evaluation, Migration
+* *To validate*: Validation and verification: simulation, model-checking, testing.
+--
+
+[.column.is-one-third]
+image::why-model.png[]
+
+== Models rather than Code
+
+* A model is a simplification (abstraction) of the reality.
+* We build models to better understand a system behavior.
+* We need to model complex systems because we are unable to understand them globally. 
+* The code does not simplify the reality.
+
+[.columns]
+== Models and the Reality
+
+[.column.is-two-thirds]
+--
+* *Sun Tse*: Do not take the map for the reality
+* *William James*: The concept 'dog' does not bite
+--
+
+[.column.is-one-third]
+--
+.La Trahison des Images, René Magritte, 1929
+image::https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg[align=center]
+--
+
+[%notitle]
+[.columns.is-vcentered]
+== Models and the Reality
+
+[.column.is-one-half]
+--
+* *Jorge Luis Borges* imagines an empire where the science of cartography becomes so exact that only a map on the same scale as the empire itself will suffice.
+--
+
+[.column.is-one-half]
+--
+.On Exactitude in Science, Jorge Luis Borges, 1929
+image::exact.jpg[align=center,width=600px]
+--
+
+== Modeling to Master Complexity
+
+[quote]
+Modeling, in the broadest sense, is the cost-effective use of something in place of something else for some cognitive purpose. 
+It allows us to use something that is simpler, safer or cheaper than reality instead of reality for some purpose. (...)
+
+[%notitle]
+== Modeling to Master Complexity
+
+[quote, Jeff Rothenberg, «The Nature of Modeling»]
+A model represents reality for the given purpose; the model is an abstraction of reality in the sense that it cannot represent all aspects of reality. This allows us to deal with the world in a simplified manner, avoiding the complexity, danger and irreversibility of reality <<Rothenberg>>.
+
+[.columns.is-vcentered]
+== Separation of Concerns
+
+[.column.is-one-half]
+--
+image::http://aspiringcraftsman.com/wp-content/uploads/2010/01/Monk.png[]
+--
+
+[.column.is-one-half]
+--
+* Separation of concerns is a  principle for separating a system into distinct sections, where each section addresses a separate concern.
+--
+
+== Separation of Concerns in Software Engineering
+
+.Software systems have different actors, each one with different concerns:
+* Software Designers
+* Data engineers
+* Security Manager
+* Application Architect
+* Network Security Administrator
+* etc.
+
+== Actors
+
+.Different actors have different:
+* Concerns.
+* Jobs and tasks.
+* Competences.
+* Tools.
+* Software artifacts.
+
+== Separation of Concerns in Civil Engineering
+
+image::system-concerns.png[width=60%, align=center]
+
+[%notitle]
+== Separation of Concerns in Less Complex Systems
+
+.Separation of Concerns in Less Complex Systems
+image::house-concerns.png[width=800px, align=center]
+
+
+[.columns.is-vcentered]
+== Different Models of a System
+
+[.column.is-one-third]
+--
+.Models for:
+- Firefighters
+- Property developers
+- Residents
+- Plumbers
+- Electricians
+- Landscape architects
+- Architects
+- Notaries
+- Insurers
+- Cadastre
+--
+
+[.column.is-one-third]
+image::electrical-plan.png[align=center]
+
+[.column.is-one-third]
+image::civil-plan.png[align=center]
+
+
+== Different Models of a Software System
+
+image::system-models.png[align=center,height=800px]

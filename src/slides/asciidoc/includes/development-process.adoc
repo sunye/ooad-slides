@@ -1,0 +1,148 @@
+////
+== Software Engineering Steps
+
+* *Domain/Business analysis*: understanding the user environment.
+* *Requirement specification*: specifying the user needs.
+* *Software design*: describing the foreseen solution.
+* *Implementation*: solution coding, realization.
+* *Validation/Verification*: evaluation of the solution. 
+* *Deployment*: distribution, delivery.
+* *Maintenance*: resolving errors and evolving the solution according to new needs.
+////
+
+[.columns]
+== Software Processes
+
+[.column.is-one-thrird]
+--
+image::software-process.jpg[]
+--
+
+[.column.is-two-thirds]
+--
+* The way in which software activities are to be sequenced to produce a software system.
+* Different processes, all involving (at least):
+** *Analysis*: undestand problem domain
+** *Specification*: what the system should do.
+** *Design*: how the system should be organized.
+** *Construction*: realization of the system as a program.
+** *Validation*: check that the system does what it is supposed to do.
+** *Evolution*: changes according to user new needs.
+--
+
+
+== Software Process Model
+
+* Abstract representation of a process.
+* Examples:
+. Waterfall model.
+. Spiral model.
+. Agile model.
+. Iterative and incremental model.
+
+[.notes]
+--
+A software process model is an abstract representation of a process. It presents a description of a process from some particular perspective
+--
+
+== The Waterfall Model
+
+.Managing the Development of Large Software Systems <<Royce>> [1970]
+image::royce-summary.png[align=center,width=1200px]
+
+
+== Myths about the Waterfall Model
+
+.Myth 1:
+* The process is iterative. 
+* The idea of a “non-iterative process” is false.
+
+.Myth 2: 
+* Royce never named the model «Waterfall», this was done later.
+
+== Issues
+
+* Industrial organization inherited from the 19th century: reassuring for managers, but inefficient.
+* Antinomy: Coplien’s organizational pattern “Architects also Implement”.
+* Implicit linearity:
+** Document approval time may have a buffering effect.
+** Final document modification cost.
+* Unrealistic for risky, innovative projects.
+
+== The Spiral Development Model
+
+.Spiral Development: Experience, Principles, and Refinements <<Boehm>> [1988,2000]
+[link=http://www.sei.cmu.edu/reports/00sr008.pdf]
+image::bohem-summary.png[align=center,height=600px]
+
+== Issues
+
+* Well-adapted for innovative projects:
+** Tangible progress: delivery of running software, not only tons of papers.
+** Can be stopped at any time (for instance, before creating a money pit).
+* Difficult to manage and to control. Improvements become code hacking.
+* Increments obey to 2 among 3 rules:
+** Period (e.g. weekly).
+** Functionalities (e.g. Use Cases).
+** Quality level (Software testing, quality factors, etc.)
+
+== The Agile Development Model
+
+image::scrum-process.png[align=center,height=600px]
+
+== Issues
+
+* *Scalability*:  difficult to scale to large, complex projects.
+* *Glorification of emergency*: provides a lot of value in the short-term, but become toxic and demoralizing in the long run.
+
+== Iterative and Incremental Model (RUP)
+
+image::rup-iterations.jpg[align=center,width=800px]
+
+* *Horizontal axis*: the dynamic structure (phases in time).
+* *Vertical axis*: the static structure (disciplines).
+
+== Phases
+
+. *Inception*:  The idea for the project is stated. The development team determines if the project is worth pursuing and what resources will be needed.
+. *Elaboration*: The project's architecture and required resources are further evaluated. Developers consider possible applications of the software and costs associated with the development.
+. *Construction*: The project is developed and completed. The software is designed, written, and tested.
+. *Transition*: The software is released to the public. Final adjustments or updates are made based on feedback from end users.
+
+== Iterations
+
+An iteration is a distinct sequence of activities with an established plan and evaluation criteria, resulting in an executable release.
+
+== Examples of Phases and Iterations 
+
+[cols="7*^",options="header"]
+|===
+| | Inception | Elabo-ration | Construction | Transition | Project Length | Iteration Length
+
+| *e-Business* | 0.2 | 1 | 3 | 1 | 3-4 months| 2-3 weeks
+
+| *Infrastructure* | 1 | 3| 3 | 2 | 9-12 months | 5-7 weeks
+|===
+
+
+[.columns.is-vcentered]
+== Software Process Engineering
+
+[.column.is-one-half]
+--
+* Supports the creation of flexible process models.
+* *OMG related standard*: Software & Systems Process Engineering Meta-Model Specification (SPEM).
+* *Main elements*: Roles, Activities, Work Product. 
+--
+
+[.column.is-one-half]
+--
+image::spem.png[align=center]
+--
+
+[.notes]
+--
+* *Roles*: Designer, Tester, User, etc.
+* *Activities*: GUI Design, Requirement elicitation. 
+* *Products*: Models, Documents, Spreadsheets.
+--

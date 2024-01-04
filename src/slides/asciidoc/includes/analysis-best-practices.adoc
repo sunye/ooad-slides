@@ -1,0 +1,81 @@
+== Objects before Classes
+
+* Think about objects and links instead of classes and association.
+* It is easier to understand *concrete* examples than *abstract* concepts.
+
+
+== Use a Simplified UML Syntax
+
+* Use an adapted subset of the UML syntax, some concepts are not meant to be used in domain analysis: visibility, active classes, etc.
+* Use specializations to avoid duplicate attributes and associations.
+* Name association roles accordingly and use precise cardinalities.
+* Avoid the complexity of ternary and quaternary associations.
+* Be attentive to class, attribute, and role names.
+
+== Use UML Diagrams
+
+* Describe Actions using:
+** Object diagrams (snapshots).
+** Sequence diagrams.
+* Describe Use Cases using Activity Diagrams.
+* Describe different states of a conceptual class using State Machines.
+* *Do not try to exploit all UML modeling possibilities*.
+
+[.notes]
+--
+UML modeling syntax is too rich, some possibilities are dedicated to other activities (design, implementation, etc.).
+--
+
+== Be Coherent
+
+* Sequence diagrams (scenarios) are always attached to Use Cases.
+* Each Use Case should be described by a main and several alternative or exception scenarios.
+* When an object receives a message, its class must defined the operation corresponding to that message.
+* State machines are always attached to Classes. Attributes and Operations used by states and transitions must be defined in the corresponding Class.
+* Each transition should be described by a scenario.
+
+[.columns.is-vcentered]
+== Distinguish Attributes and Associations
+
+[.column.is-half]
+--
+* Use associations to relate two conceptual classes.
+* If the attribute type is a data type, it may be shown in the attribute box.
+--
+
+[.column.is-half]
+--
+image::relate-with-associations.png[]
+--
+
+[.columns.is-vcentered]
+== Avoid representing Complex Concepts as Primitive Types.
+
+[.column.is-half]
+* If the attribute has other attributes, it is a conceptual class.
+
+[.column.is-half]
+image::avoid-complex-attributes.png[]
+
+[.columns.is-vcentered]
+== Avoid Attributes as Foreign Keys.
+
+[.column.is-half]
+* Relate concept classes directly. 
+
+[.column.is-half]
+image::avoid-foreign-keys.png[]
+
+[.columns.is-vcentered]
+== Distinguish Roles and Classes
+
+[.column.is-half]
+--
+* If the concept type depends on other concepts, consider using roles.
+* Roles of a Professor on a giver Course: instructor, grader, course builder, teaching assistant.
+--
+
+[.column.is-half]
+image::match-player.png[]
+
+

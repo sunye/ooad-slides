@@ -1,0 +1,694 @@
+include::../common/commons.adoc[]
+
+= Software Requirement Engineering
+
+Gerson Sunyé
+
+https://sunye-g.univ-nantes.io
+
+== Initial Quote 
+
+[quote, Edward V Berard]
+____
+Walking on water and developing software from a specification are easy if both are frozen.
+____
+
+== Agenda
+
+* Introduction  
+* Activities:
+** Elicitation  
+** Analysis  
+** Specification  
+** Validation  
+** Management  
+* Specification example  
+
+[.impact]
+== Introduction
+
+== Software Requirements
+* Once the domain analysis is done, it is time to specify the system boundaries.   
+* Often, of the domain model is reused by the requirements: clients want to keep their business “as is”. 
+* In other few cases, clients want to evolve their business. In these case, requirements specify the system as the client want it “to be”.  
+
+== Requirement Engineering
+
+[quote]
+A requirement is the capacity and the conditions to which the system (and more broadly, the project) must comply.
+
+[quote]
+Requirement engineering is the rigorous application of scientific principles and techniques for requirement development, communication, and management.
+
+
+== The Boundary of two Worlds
+
+image::two-worlds.png[align=center]
+
+== Building the Right System Right
+
+image::building-right.png[align=center]
+
+== A Difficult Activity
+
+The first difficulty of specifying requirements is to find, to communicate, and to remember what is really necessary and to specify it in a clear and understandable manner for clients and contractors.
+
+== Project Success Factors
+
+. User involvement.
+. Executive management support.  
+. Clear statement of requirements.  
+. Proper planning.  
+. Realistic expectations  
+. Smaller project milestones.  
+. Competent staff  
+. Ownership.  
+. Clear vision and objectives.  
+. Hard-working and focused staff.  
+
+[.notes]
+--
+Why do we care ? Because requirements are highly related to project success factors.
+Among these factors, only factors 2, 7, 8, and 10 are not affected by requirements.
+Success Attributes that Requirements Engineering Affect:
+User Involvement
+Clear Statement of requirements
+Proper Planning
+Realistic Expectations
+Smaller Project Milestones
+Clear Vision and Objectives
+Hard Working, Focused Staff
+--
+== Project Challenged Factors
+
+. Lack of user input.  
+. Incomplete requirements and specifications.  
+. Changing requirements and specifications.  
+. Lack of executive support.  
+. Technology incompetence.  
+. Lack of resources.  
+. Unrealistic expectations.  
+. Unclear objectives.  
+. Unrealistic time frames.  
+. New technology.
+
+[.notes]
+--
+Why do we care? Because requirements are all related to project challenged factors.
+--
+
+== Why is it so Hard?
+
+.Cobb's Paradox:
+[quote, Martin Cobb (Secretary of the treasury board  of Canada) 1996]
+We know why projects fail, we know how to prevent their failure--so why do they still fail?
+
+{sp} +
+{sp} +
+
+.Requirement engineering bridges the gap between:  
+* Real-world problem: complex, messy, unstable, subjective, political, etc.  
+* Computer programs: the opposite.   
+
+[.notes]
+--
+The opposite in theory. ;)
+--
+
+== Why is it so Hard?
+
+.Inherent difficulties:  
+ * Numerous and distributed stakeholders.  
+ * Vary and conflicting goals.  
+ * Goals may not be explicit.  
+ * Difficult to articulate requirements.  
+ * Particular, inconsistent terminology.  
+
+
+[.columns]
+== A Human Activity
+
+[.column.is-one-half]
+--
+ * The context of Requirement Engineering is a human activity system and the clients are people.  
+ * Requirement Engineering uses techniques for eliciting and modeling, drawn on cognitive and social sciences:  
+ ** Cognitive Psychology.  
+ ** Anthropology.  
+ ** Sociology.  
+ ** Linguistics.
+--
+
+[.column]
+--
+image::delete-posts.png[align=right,width=120%]
+--
+
+== Requirement Engineering Goals
+
+ * Identify stakeholders and their needs.  
+ * Create documents/models/databases for:  
+ ** Analyze, manage, and affect priorities.  
+ ** Communicate and validate with stakeholders.  
+ ** Define what the contractor must build.  
+ ** Verify that it was done correctly.  
+ ** Cope with future changes.  
+
+[.notes]
+--
+Analyzing –  requirements
+Validating – what stakeholders need
+Defining – what designers have to build
+Verifying – they have done so correctly
+Evolution – capable to cope with the changes
+--
+
+== Typical Deliverables
+
+.A Software Requirement Specification document containing:  
+ * A domain model (classes, data dictionary, etc.).  
+ * A set of functional requirements (use case descriptions).  
+ * A set of non-functional requirements: performance, etc.  
+ * Known platform constraints: hardware, operating system, etc.  
+ * Project and planning constraints: budget, deadlines, personal, etc.  
+ 
+[.columns]
+== Requirement Engineering Activities
+
+[.column.is-one-third]
+--
+ * Elicitation  
+ * Analysis  
+ * Specification  
+ * Verification  
+ * Management
+--
+
+[.column]
+--
+image::requirements-engineering-activities.png[]
+--
+￼
+[.impact]
+== Requirement Elicitation
+ 
+
+== Discovering Requirements
+
+* Requirements elicitation is the process of discovering the requirements for a system by communicating with customers, system users and others who have a stake in the system development.  
+
+[.notes]
+--
+Elicitation means “to bring out, to evoke, to call forth”
+Elicitation might even require one to provoke! 
+Elicitation is not a spontaneous phenomenon.
+--
+
+== Requirement Elicitation Goals
+
+* Identify relevant sources of requirements (stakeholders).  
+* Determine what information is needed.  
+* Analyze the gathered information, and look for implications, inconsistencies, orunresolved issues  
+* Confront the contractor the understanding of the requirements with the source.  
+* Synthesize appropriate statements of the requirements.  
+
+[.notes]
+--
+Identify relevant sources of requirements:
+What are sources of requirements?
+customer -- various roles are all “the customer”
+maintenance
+test
+strategic planning for product family
+ease of demo
+etc.
+Analyze gathered information -- we’ll look at various techniques to highlight inconsistencies, missing items
+Confirm your understanding -- this step is done in various ways with various development methods.  
+For example in various agile methods, there is an emerging product available to demo at the end of each increment.
+Synthesize appropriate statements
+--
+
+== Requirements to Elicit
+
+ * Boundaries  
+ ** Identify the high level boundaries of the system.  
+ ** Stakeholders and Use Cases depend on boundaries.  
+ * Stakeholders 
+ ** Customer or Clients.  
+ ** Developers.  
+ ** Users (current and future).  
+ * Goals 
+ ** Eliciting High level goals early in development.  
+ * Tasks 
+ ** When it is difficult to articulate user requirements  
+ 
+[.columns]
+== Elicitation Techniques (1/2)
+
+[.column.is-half]
+--
+ * Traditional  
+ ** Introspection  
+ ** Existing documents analysis.  
+ ** Data analysis.  
+ ** Interviews  
+ *** Open-ended  
+ *** Structured  
+ ** Surveys / Questionnaires  
+ ** Meetings
+--
+
+[.column]
+--
+ * Group elicitation  
+ ** Brainstorming  
+ ** RAD (Rapid Application Development)  
+ ** JAD (Joint Application Design)  
+ * Prototyping  
+ ** Throwaway (close-ended).  
+ ** Evolutionary (breadboard).  
+ ** Incremental.  
+ ** Extreme.  
+--
+
+[.notes]
+--
+Prototyping: When there is an important level of incertitude and/or when a rapid feedback is needed.
+Types of prototyping:
+ * Throwaway (a software that will eventually be discarded) and Evolutionary (build a robust prototype and refine it).  
+ * Incremental (final product is build as separate prototypes and merged in a overall design).  
+ * Extreme (For web application. 3 phases. 1, develop static HTML pages. 2, programmed pages, with a simulated service layer. 3, service layer is implemented.  
+--
+
+[.columns]
+== Elicitation Techniques (2/2)
+
+[.column.is-one-half]
+--
+* Cognitive  
+** Task analysis  
+** Protocol analysis  
+** Laddering  
+** Card sorting  
+** Repertory grids
+-- 
+
+[.column]
+--
+* Model-Driven  
+** Goal-based methods – KAOS & I  
+** Scenario-based methods - CREWS   
+* Contextual 
+** Alternative to traditional and cognitive techniques  
+** Ethnographic technique – Participant observation  
+--
+
+[.notes]
+--
+KAOS: Knowledge Analysis in autOmated Specification. University of Oregon and Université Catholique de Louvain (Belgium). 90’s.
+The laddering method of interviewing … is a technique that is particularly helpful in eliciting goals and underlying values, and therefore, possibly helpful during early stages of user experience research.
+--
+
+[.impact]
+== Modeling and Analyzing Requirements
+
+== Creating Descriptions for Interpretation and Validation
+
+.Requirement modeling is the process of creating abstract descriptions that are amenable to interpretation and validation.  
+* Enterprise organization.  
+* Information (data).  
+* Functional behavior.  
+* Business domain.  
+* Non-functional properties  
+ 
+
+== Modeling Requirements
+
+* Enterprise Modeling  
+** Understanding client organization's structure  
+** Business rules  
+** Goals, tasks and responsibilities  
+** Data  
+* Data Modeling 
+** Understand, manipulate, and manage large volume of information.  
+** How to represent real world phenomenon into system information  
+ 
+
+== Modeling Requirements
+
+ * Behavioral Modeling  
+ ** Dynamic or functional behavior of stakeholders and system, both existing (as is) and required (to be).  
+ * Domain Modeling 
+ ** Abstract description of the environment in which the system will operate  
+ ** Requirements reuse within a domain.  
+ * Modeling non-functional properties 
+ ** Difficult to express in a measurable way.  
+ ** Difficult to analyze.  
+ ** Properties of a system as a whole.  
+ 
+
+== Analyzing Requirement Models
+
+ * Requirements Animation  
+ * Automated Reasoning  
+ * Analogical and Case-based Reasoning  
+ * Knowledge based Critiquing  
+ * Consistency Checking  
+ 
+
+
+== Different Languages (1/2)
+
+ * Natural language  
+ ** No special training required  
+ ** Ambiguous, verbose, vague, obscure ...  
+ ** No automation  
+ * Ad hoc notation (bubbles, squares and arrows) 
+ ** No special training required  
+ ** No syntax formally defined meaning not clear, ambiguous  
+ ** No automation
+
+
+== Different Languages (2/2)
+
+ * Semi-formal notation (URN, UML, SysML...) 
+ ** Syntax (graphics) well defined  
+ ** Partial common understanding, reasonably easy to learn  
+ ** Partial automation  
+ ** Meaning only defined informally  
+ ** Still a risk of ambiguities  
+ * Formal notation (Logic, SDL, Petri nets, FSM ...) 
+ ** Syntax & semantics defined  
+ ** Great automation (analysis and transformations)  
+ ** More difficult to learn & understand  
+
+
+[.impact]
+== Requirement Specification
+
+== Writing Clear Requirements
+
+* Requirement specification describes clearly and accurately each of the essential requirements (functions, performance, design constraints, and quality attributes) of the system and its external interfaces.  
+
+== Requirements are Complete Sentences
+
+* Each requirement must first form a complete sentence  
+** Not a bullet list of buzzwords, list of acronyms, or sound bites on a slide  
+* Each requirement contains a subject and predicate 
+** Subject: a user type (watch out!) or the system under discussion  
+*** Predicate: a condition, action, or intended result
+
+[%notitle]
+== Requirements are Complete Sentences 2
+
+* Verb in predicate: “shall” / “will” / “must” to show mandatory nature; “may” / “should” to show optionality  
+*** MUST, REQUIRED or SHALL: mean that the definition is an absolute requirement of the spec.  
+*** MUST NOT or SHALL NOT: absolute prohibition  
+*** SHOULD or RECOMMENDED: think twice about not doing it!  
+*** SHOULD NOT or NOT RECOMMENDED: think twice about doing it!  
+*** MAY or OPTIONAL: truly optional  
+* The whole requirement provides the specifics of a desired end goal or result  
+* Contains a success criterion or other measurable indication of the quality  
+ 
+
+== Requirements are Clear, Simple, and Unambiguous
+
+.Look for the following characteristics in each requirement (Amyot):
+* Feasible (not wishful thinking)  
+* Needed (provides the specifics of a desired end goal or result)  
+* Testable (contains a success criterion/other measurable indication of  quality)  
+* Clear, unambiguous, precise, one thought  
+* Prioritized  
+* ID
+
+== More requirements quality criteria (Pohl, Lucas-Hirz)
+
+.Requirements should be:
+* Complete: No missing information  
+* Atomic: Express one and only one requirement  
+* Traceable: Source, evolution, impact, effective use  
+* Correct: needed  
+* Unambiguous: exactly one meaning  
+* Consistent: consistent with respect to the terminology  
+* Verifiable: testable  
+* Up to date: reflect the actual status  
+
+
+== Tips for Writing
+
+ * Write short sentences. Use the active voice (no more than 22 words).  
+ * To know whether your requirement is explicit enough, read it from the developer and the tester points of view.   
+ * Write requirements that can be unitary tested.  Avoid “and/or” statements that compose multiple requirements.   
+ * Keep a consistent and homogeneous level of details.  
+ * Avoid redundancy. May ease the reading but not maintenance. May lead to inconsistencies.  
+
+<<[Wiegers 2006]>>
+
+
+== Writing Pitfalls to Avoid
+
+.Never describe how the system is going to achieve something (over-specification), always describe what the system is supposed to do:
+* Refrain from designing the system  
+** Danger signs: using names of components, materials, software objects, fields & records in the user or system requirements  
+* Designing the system too early may possibly increase system costs  
+* Do no mix different kinds of requirements (e.g., requirements for users, system, and how the system should be designed, tested, or installed)  
+* Do not mix different requirements levels (e.g., the system and subsystems) 
+** Danger signs: high level requirements mixed in with database design, software terms, or very technical terms  
+ 
+
+== “What” is better than “HOW”
+
+ Bad::  “The system shall use Microsoft Outlook to send an email to the customer with the purchase confirmation.  
+ Good:: “The system shall inform the customer that the purchase is confirmed.”  
+ 
+
+== Avoid Ambiguities
+* Never build in let-out or escape clauses  
+** Requirements with let-outs or escapes are dangerous because of problems that arise in testing  
+** Danger signs: if, but, when, except, unless, although  
+*** These terms may however be useful when the description of a general case with exceptions is much clearer and complete that an enumeration of specific cases
+
+[%notitle]
+== Avoid Ambiguities 2
+
+* Avoid ambiguity 
+** Write as clearly and explicitly as possible
+** Ambiguities can be caused by: 
+*** The word or to create a compound requirement  
+*** Poor definitions (giving only examples or special cases)  
+*** The words etc., …and so on (imprecise definition)  
+* Do not use vague indefinable terms 
+** Many words used informally to indicate quality are too vague to be verified  
+** Danger signs: user-friendly, flexible, approximately, easy, as much as possible  
+
+
+== Keep it Simple (1/2)
+
+* Do not make multiple requirements  
+** Keep each requirement as a single sentence  
+** Conjunctions are danger signs: and, or, with, also  
+* Do not ramble 
+** Long sentences with arcane language   
+** References to unreachable documents (traceability issues)
+
+[.notes]
+--
+Arcane: understood by few; mysterious or secret: arcane procedures for electing people. (Obscure).
+--
+
+
+== Keep it Simple (2/2)
+
+* Do not speculate 
+** There is no room for “wish lists” – Things that somebody probably wants  
+** Danger signs: vague subject type and generalization words such as usually, generally,often, normally, typically  
+* Do not express suggestions or possibilities 
+** Suggestions that are not explicitly stated as requirements are invariably ignored  
+** Danger signs: may, might, should, could, perhaps, probably  
+* Avoid wishful thinking 
+** Wishful thinking means asking for the impossible (e.g., 100% reliable, safe, handle all failures, fully upgradeable)
+
+[.notes]
+--
+Arcane: understood by few; mysterious or secret: arcane procedures for electing people. (Obscure).
+Wishful thinking: prendre des désirs pour des réalités.
+--
+ 
+[.columns]
+
+== Templates for Specifications
+
+[.column.is-one-half]
+--
+.Different templates for requirements specifications   
+* IEEE 830-1998 and 233-1998 -  Standard for Software Requirements Specifications
+--
+
+[.column]
+--
+.Describe the content and qualities of a good software requirements specification (SRS):
+[loweralpha]
+. Correct;  
+. Unambiguous;  
+. Complete;
+. Consistent;  
+. Ranked for importance and/or stability;  
+. Verifiable;  
+. Modifiable;  
+. Traceable.  
+--
+
+
+[.columns]
+== The IEEE 830-1998 Template (1/2)
+
+--
+.Introduction  
+. Purpose  
+. Document Conventions  
+. Intended Audience and Reading Suggestions  
+. Product Scope  
+. References
+--
+
+--
+.Overall Description 
+. Product Perspective          
+. Product Functions  
+. User Classes and Characteristics  
+. Operating Environment  
+. Design and Implementation Constraints  
+. User Documentation  
+. Assumptions and Dependencies
+--
+
+[.columns]
+== The IEEE 830-1998 Template (2/2)
+
+--
+.External Interface Requirements 
+. User Interfaces  
+. Hardware Interfaces  
+. Software Interfaces          
+. Communications Interfaces  
+.System Features 
+. System Feature 1  
+. System Feature 2 (and so on)  
+--
+
+--
+.Other Nonfunctional Requirements 
+. Performance Requirements  
+. Safety Requirements  
+. Security Requirements  
+. Software Quality Attributes          
+. Business Rules
+
+.Other Requirements
+. Requirements that do not fit previous sections
+--
+
+[.impact]
+== Requirement Verification and Validation
+ 
+
+== Requirement Verification
+
+* Checks consistency of the software requirements  specification artifacts and other software development products (design, implementation, ...)  against the specification  
+
+== Requirement Validation
+
+[quote]
+Validation is the process of establishing that the requirements and models elicited provide an accurate account of stakeholder requirements.”
+
+* Checks that the right product is being built  
+* Ensures that the software being developed (or changed) will satisfy its stakeholders  
+* Checks the software requirements specification against stakeholders goals andrequirements  
+* Two main difficulties:  
+. Question of truth and what is knowable (“Everybody lies.”  [Dr. House #101]).  
+. Reaching agreement among different stakeholders.  
+
+[.notes]
+--
+Maintaining agreement with the stakeholders can be a problem
+--
+
+[.impact]
+== Requirement Management and Evolution
+ 
+== Management and Traceability
+
+Requirement Management:: “The ability, not only to write requirements, but also to do so in a form that is readable and traceable by many, in order to manage their changes over time .”  
+
+Requirement Traceability:: “The ability to describe and follow the lifecycle of a requirement in both forwards and backwards directions.”  
+
+== Managing Requirements
+
+* The fundamental goal is to keep project within costs, within budget, and to meet customers needs.  
+* Estimate cost of system based on requirements.  
+* Control the volatility of the requirements.  
+* Manage the requirements configuration of the system  
+* Negotiate requirement changes  
+* Re-estimate cost of the system when requirements change.   
+
+[.notes]
+--
+This is essential to the project manager being able to do the job of project management.
+With the requirements specification, you can do the kinds of things the project manager needs to be able to do -- cost estimation, etc.
+Once it’s been approved, there must be real proof that a change is necessary.
+(Consider cost as time impact on delivery date.)
+From “control the volatility” down to re-estimation -- those tasks need to be rolled into configuration management (change management).
+--
+
+== Requirement Evolution
+
+* Adding requirements  
+** Changing stakeholder needs  
+** Missed in initial analysis  
+* Requirement Scrubbing – Removing requirements 
+** Usually only during development, to forestall cost and schedule overruns  
+* Manage inconsistency in requirements  
+* Managing changing requirements 
+** Continued requirement elicitation  
+** Evaluation of Risk  
+** Evaluation of systems in the environment  
+
+== Product Families
+
+* Increasingly important form of development activity  
+* Range of software product that share similar requirements and architectural characteristics, yet differ in certain key requirements  
+* Research issue : Identifying the core requirements for the architectures that are:  
+** Stable in the presence of change  
+** Flexible enough to be customized and adapted to changing requirements  
+
+
+[.impact]
+== Conclusion
+
+[%notitle]
+== Dilbert
+
+image::dilbert.png[align=center, width="70%"]
+
+== Conclusion
+
+* Requirements cannot be limited to system functionality specification.  
+* They must also focus on modeling indicative and optional properties of the environment  
+* It is utopian to try to specify consistent and comprehensive requirements.  
+ 
+
+== References
+
+- [[[Wiegers]]] Karl E. Wiegers, “More about Software Requirements”, Microsoft Press, 2006  
+- [[[Nuseibeh]]] Bashar Nuseibeh and Steve Easterbrook. ”Requirement Engineering – A Roadmap”  
+- [[[Sommerville]]] “Requirements Engineering A good practice guide,” Ian Sommerville and Pete Sawyer, John Wiley and Sons, 1997  
+ 
+////
+== What's the Future ?
+
+ * New techniques for formally modeling and analyzing properties of the environment  
+ * Richer model for capturing and analyzing non-functional requirements  
+ * Bridging the gap between requirements elicitation approaches.  
+ * Better understanding of software architectural choices  
+ * Reuse of requirement models  
+ * Multidisciplinary training of requirements practitioners  
+////

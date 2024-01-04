@@ -1,0 +1,123 @@
+== Domain Analysis Techniques
+
+* Data Dictionary.
+* Concept Maps.
+* Effective Use Cases
+* User stories
+* Domain Specific Languages (DSL).
+* Catalysis Snapshots
+* KAOS
+
+== Data Dictionary
+
+* Centralized repository of information about data.
+* Defines the domain terminology.
+* Entry point for analysts, designers and developers.
+* Informal, scalable and simple.
+
+[.notes]
+--
+centralized repository of information about data such as meaning, relationships to other data, origin, usage, and format (IBM Dictionary of Computing).
+--
+
+[%notitle]
+== Data Dictionary (2)
+
+https://www.ntsb.gov/_layouts/ntsb.aviation/AviationDownloadDataDictionary.aspx[Aviation Data Dictionary]
+include::aviation.adoc[lines=1..15;128]
+
+== Concept Map
+
+* A mind map is a graphical representation of a declarative knowledge base with a hierarchical organization <<Novak>>.
+* Informal but structured representation of related terms in the domain.
+
+[.notes]
+--
+An informal but structured representation of related terms in the domain. The notation, which is similar to a mind map, is simply concepts or phrases with labeled directed lines between them indicating a relationship; it can include rich pictures or storyboards of the 
+domain. 
+--
+
+[%notitle]
+[.columns.is-vcentered]
+== Concept Map (2)
+
+[.column.is-half]
+--
+* Selection of pertinent concepts.
+* Hierarchical organization, from the generic to specific. 
+* Links between concepts: casualty, consequence, inclusion).
+--
+
+[.column]
+image::concept-map.png[]
+
+[.columns.is-vcentered]
+== Effective Use Cases
+
+[.column]
+* Technique for capturing the behavioral requirements of a software system
+* Propose templates for describing use cases using natural language 
+
+[.column]
+--
+[.font-size-64]
+[width="100%",cols="30%,70%",]
+|===
+
+| Use Case Name	
+| Complete Customer Profile
+
+|Goal	
+|Input personal information into ABC Corp online portal
+
+|Use Case ID
+| UC001
+
+| Actors
+| Customer
+
+| PreCondition	
+| Customer has login credentials provided by ABC Corp System Admin
+
+| Primary Course	
+a| * User accesses ABC Corp’s portal
+* User logs in using credentials provided by System Admin
+* System verifies customer and displays personal details entry form
+* User enters personal details into form and clicks save
+* System presents a confirmation screen informing the user that the  information has been saved
+* End Use Case
+
+|===
+--
+
+[.columns.is-vcentered]
+== User Stories
+
+[.column]
+* Informal, natural language description of software system features
+* Very popular among agile development methods
+* Smaller and simpler than use cases
+
+[.column]
+image::user-story-template.png[]
+
+[.columns.is-vcentered]
+== Domain Specific Languages
+
+[.column.is-half]
+--
+* Computer language specialized to a particular application domain.
+* Graphical or textual.
+--
+
+[.column.is-half]
+image::dsl-example.png[]
+
+[.columns.is-vcentered]
+== Catalysis Snapshots
+
+[.column.is-half]
+* A depiction (usually as a drawing) of a set of objects and the values of some of their attributes at a particular point in time.
+
+[.column.is-half]
+image::catalysis-snapshot-example.png[]

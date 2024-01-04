@@ -1,0 +1,127 @@
+== Modern Software
+
+* *Emerging computing paradigms*: Internet of Things (IoT), Cloud, Fog, Edge, etc.
+* *New platforms*: iOS, Android, RIOT-O, TinyOS, etc.
+* *New requirements*: OpenData, Smart Manufacturing, Smart Health, Deep Learning, etc.
+
+[.block]
+--
+The Increasing complexity of Software has an impacts on their _quality attributes_.
+--
+
+== Mastering Complexity
+
+image::bridges.png[align="center", width="120%"]
+
+
+== Impact on Quality Attributes
+
+* Size
+* Critical, Real-Time, Embedded
+* Elasticity
+* Scalability
+* Reusable, Durable
+* Long Term Availability
+* Distributed Data Processing
+* Large-Scale Development
+* Ubiquity
+
+[.notes]
+--
+* See: https://en.wikipedia.org/wiki/List_of_system_quality_attributes
+* Some Areas of Complexity: critical, real-time, embedded, distributed, parameterized, reusable, interoperable, durable, large-scale, pervasive, dynamic (self) adaptable, autonomous ...
+--
+
+[.columns.is-vcentered]
+== Size
+
+[.column.is-one-quart]
+--
+* In 2015, Google reached 1,000,000,000 lines of code!
+* http://www.itworld.com/article/2985099/application-management/thats-one-big-repository-heres-how-many-lines-of-code-google-has.html[http://www.itworld.com]
+* http://www.informationisbeautiful.net/visualizations/million-lines-of-code/[Codebases]
+--
+
+[.column.is-three-quarts]
+image::historic-loc.jpg[heigh=800px]
+
+
+== Reliability, Availability, Maintainability and Safety (RAMS)
+
+* Safety-Critical Systems
+
+.Tesla model S, more than 200 million lines of code
+image::http://images.car.bauercdn.com/pagefiles/71142/1040x0/tesla_model_s_tech_2.jpg[align="center"]
+
+== Reusability
+
+.Samsung's 2014 product lineup
+image::samsung2014.jpg[]
+
+[.notes]
+--
+* In 2015, Samsung released 56 smartphones
+* Most of them will be available for more than10 years
+* Strong need for reusability
+--
+
+== Elasticity
+
+image::zynga.png[align=center]
+
+[.notes]
+--
+	- FarmVille
+	- 1 million users in 2 months!
+	- Quicken took 10 years to reach this amount !
+--
+
+== Scalability
+
+.Skype Usage
+[link=https://www.statista.com/chart/1417/skype-usage/]
+image::skype-usage.jpg[align=center]
+
+== Distributability, Process Capability, Responsiveness
+
+- Distributed data processing
+- Google.com: 300,000 servers, distributed on more than twenty data centers, responding to more than 1 billion queries per day, each one interrogating 8 billions web pages in less than a fifth of a second 
+- https://www.datacenterknowledge.com/archives/2017/03/16/google-data-center-faq[Google Data Center FAQ]
+
+
+[.columns]
+== Long-term support (LTS): Reliability, Maintainability, Serviceability
+
+
+[.column.is-one-half]
+--
+*Airbus A300 Lifecycle*:
+
+- Program started in 1972, production ended in 2007 (35 years).
+- Support will last until 2050 (78 years!).
+- On board software development for very long lifecycle products.
+--
+
+[.column.is-one-half]
+--
+image::https://upload.wikimedia.org/wikipedia/commons/0/07/Airbus_A300B2-1C%2C_Air_France_AN0598358.jpg[]
+--
+
+
+== Large-Scale Development
+
+*Google*:
+
+* 6,000 developer / 1,500+ projects
+* Each product has custom release cycles few days to few weeks
+* 1(!!) code repository, no binary releases, everything builds from HEAD, 
+* 20+ code changes per minute, 50% of the code changes every month
+
+[.columns]
+== Ubiquity
+
+[.column.is-one-half]
+image::iot.png[]
+
+[.column.is-one-half]
+image::smart-home.png[]

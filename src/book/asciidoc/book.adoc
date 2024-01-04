@@ -1,0 +1,43 @@
+:doctype: book
+:sectnums: true
+:includedir: ../../slides/asciidoc/includes/
+:xrefstyle: short 
+:plantuml-config: ../common/plantuml.config
+:icons: font
+
+= Analyse et conception de logiciels
+
+Gerson Sunyé 
+gerson.sunye@univ-nantes.fr
+https://sunye-g.univ-nantes.io
+
+= Part I - Introduction
+ 
+include::introduction.adoc[leveloffset=+1]
+//include::../../slides/asciidoc/design.adoc[leveloffset=+1]
+
+////
+= Part II - Activités
+
+include::../../slides/asciidoc/domain-analysis.adoc[leveloffset=+1]
+include::../../slides/asciidoc/requirement-engineering.adoc[leveloffset=+1]
+
+include::../../slides/asciidoc/design.adoc[leveloffset=+1]
+include::../../slides/asciidoc/architecture.adoc[leveloffset=+1]
+include::../../slides/asciidoc/preliminary-design.adoc[leveloffset=+1]
+include::../../slides/asciidoc/grasp.adoc[leveloffset=+1]
+include::../../slides/asciidoc/effective-usecases.adoc[leveloffset=+1]
+include::../../slides/asciidoc/deployment.adoc[leveloffset=+1]
+include::../../slides/asciidoc/frameworks.adoc[leveloffset=+1]
+
+= Part III - Techniques
+
+include::../../slides/asciidoc/detailed-design.adoc[leveloffset=+1]
+
+
+//include::../../slides/asciidoc/salut.adoc[leveloffset=+1]
+
+= Part IV - Notations
+
+include::../../slides/asciidoc/examples.adoc[leveloffset=+1]
+////

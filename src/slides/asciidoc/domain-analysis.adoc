@@ -1,0 +1,558 @@
+include::../common/commons.adoc[]
+ 
+= Domain Analysis
+
+Gerson Sunyé
+
+https://sunye-g.univ-nantes.io
+
+////
+[abstract]
+== Documentation Abstract
+
+Documentation is a distillation of many long, squiggly adventures.
+////
+
+== Agenda
+
+. Domain Analysis Definition
+. Basic Concepts
+. Analysis Process
+. Analysis Patterns and Best Practices
+
+
+[.impact]
+== Part I: Domain Analysis
+
+== Definition
+
+[quote, © Denis Howe, The Free On-line Dictionary of Computing]
+Domain analysis is the process of identifying, collecting, organizing, analyzing and representing a domain model from the study of existing systems, underlying theory, emerging technology and development histories within the domain of interest.
+
+== The Big Picture
+
+.Domain Analysis <<Arango:1989>>
+image::domain-analysis-picture.png[width=65%,align="center"]
+
+
+== Alternative Approaches
+
+* Model the current system «as is».
+* Improve the current system and model the system «to be».
+
+[.impact]
+== Part II: Why Domain Analysis ?
+
+== Goals of Domain Analysis
+
+* Understand the problem domain
+* Improve reuse
+* Faster development
+* Better system
+* Anticipation of extensions
+
+[.notes]
+--
+Domain analysis is the process by which a software engineer learns background information. He or she has to learn sufficient information so as to be able to understand the problem and make good decisions during requirements analysis and other stages of the software engineering process. The word ‘domain’ in this case means the general field of business or technology in which the customers expect to be using the software.
+Some domains might be very broad, such as ‘airline reservations’, ‘medical diagnosis’, and ‘financial analysis’. Others are narrower, such as ‘the manufacturing of paint’ or ‘scheduling meetings’. People who work in a domain and who have a deep knowledge of it (or part of it), are called domain experts. Many of these people may become customers or users.
+
+To perform domain analysis, you gather information from whatever sources of information are available: these include the domain experts; any books about the domain; any existing software and its documentation, and any other documents he or she can find. The interviewing, brainstorming and use case analysis techniques discussed later in this chapter can help with domain analysis.
+As a software engineer, you are not expected to become an expert in the domain; nevertheless, domain analysis can involve considerable work. The following benefits will make this work worthwhile:
+
+* *Faster development*: You will be able to communicate with the stakeholders more effectively, hence you will be able to establish requirements more rapidly. Having performed domain analysis will help you to focus on the most important issues.
+* *Better system*: Knowing the subtleties of the domain will help ensure that the solutions you adopt will more effectively solve the customer’s problem. You will make fewer mistakes, and will know which procedures and standards to follow. The analysis will give you a global picture of the domain of application; this will lead to better abstractions and hence improved designs.
+* *Anticipation of extensions*: Armed with domain knowledge, you will obtain insights into emerging trends and you will notice opportunities for future development. This will allow you  to build a more adaptable system.
+--
+
+== Understand the Problem Domain
+
+* Developers are often not familiar with the field:
+** Understand vocabulary, practices, rules, laws, etc.
+** Identify actors, activities, rules, and the domain vocabulary.
+
+* Even when the domain is computer science:
+
+** Protocols, Data formats, Request For Comments (RFC), algorithms, etc.
+
+== Information Gathering
+
+* From existing software systems and their artifacts:
+** Database schemas, forms, design models, source code, etc.
+* From stakeholders:
+** Customers, managers, domain experts, etc.
+* From existing documents:
+** Standards, laws, formulae, etc.
+
+== Improve Reuse
+
+* *Product lines*:
+** Provide a base for different designs.
+** Identify common and varying points in the domain.
+** Create reusable resources, across different projects.
+
+* *Code reuse*:
+** Identify legacy artifacts
+** Identify existing libraries, frameworks, similar software, etc. for reuse.
+** Support the creation of domain-specific languages.
+
+[.impact]
+== Part III: Basic Concepts
+
+== Domain Model
+
+* Represents meaningful conceptual classes in a _problem domain_.
+* Represents *real-world concepts* (the problem), *not software components* (the solution).
+* May be shared by different projects.
+
+[.notes]
+--
+* Illustrates meaningful conceptual classes in a problem domain.
+* Is a representation of real-world concepts, not software components.
+* Is NOT a set of diagrams describing software classes, or software objects and their responsibilities.
+--
+
+[.columns.is-vcentered]
+== Domain Objets
+
+[column.is-two-thirds]
+--
+* An object is composed of information and behavior.
+* Similar objects are typed by a _Conceptual Class_.
+--
+
+[column.is-one-third]
+--
+[plantuml, cd-domain-objects, png, align=center]
+....
+allowmixing
+
+object "__113:Classroom__" as 113 {
+	name = "Room 113"
+}
+
+actor "<u>John:Teacher</u>" as john
+
+113 --[hidden] john
+....
+--
+
+[.notes]
+--
+* Domain objects are instances of Conceptual Classes.
+--
+
+== Actions
+
+* Actions are something that happen in the system: events, tasks, jobs, changes of state, activities, etc.
+* They are or may be independent from objects and are associated to objects later.
+* Actions modify objects.
+
+[.notes]
+--
+I removed the following line:
+* Actions are occurrences of Use Cases.
+
+I'm not sure that "occurrence" is the best term here. 
+--
+== Objects and Actions
+
+* Objects and Actions are at the same level.
+* Creating a sound domain model requires careful thought on actions and what they achieve.
+
+[.notes]
+--
+Good decoupled design  requires careful thought about what actions occur and what they achieve
+--
+
+[.columns.is-vcentered]
+== Fractals
+
+[.column.is-half]
+--
+image::fractals.jpg[]
+--
+
+[.column.is-half]
+--
+* A fractal picture has the same appearance at all scales.
+* *Objects*:  business departments, machines, running software components, programming language concepts.
+* *Actions*: interactions among objects: big business deals, phone calls, bike rides, etc.
+--
+
+[.columns.is-vcentered]
+== Actions represent Interactions
+
+[.column.is-one-third]
+--
+//image::actions.png[]
+[plantuml, align=center]
+....
+allowmixing
+
+actor "Teacher" as teacher
+actor "Student" as student
+class "Classroom" as classroom
+
+usecase "Teaches" as teaches
+
+student - teaches
+teaches - teacher
+teaches -- classroom
+....
+--
+
+[.column]
+--
+* Actions represent interactions between objects.
+* An interaction describes how real-world objects interact.
+* Related UML Diagrams: Sequence, Communication Diagrams
+--
+
+== Objects participate in Actions
+
+* Actions have participants: the objects.
+* How many objects are needed? 
+** Enough to describe the actions.
+* Associations provide a vocabulary in which it is possible to describe effects of actions.
+
+== Actions affect Objects
+
+* Objects are used to describe action's effects on participants
+* Actions characterized by what they achieve (its effects) and specified by a post-condition.
+* Post-conditions may introduce new terms to describe the effect.
+
+[source,ocl]
+----
+UC::teach(student, teacher, skill)
+post:
+— this skill has been added to the student's accomplishments
+----
+
+[.columns.is-vcentered]
+== Snapshots describe Actions
+
+[.column.is-half]
+--
+* Object diagrams may represent the effects of an action.
+* Here, the effects of:
+``teach(aurelie, paul, database)``
+--
+
+[.column.is-half]
+--
+image::snapshots.png[width=800px]
+--
+
+== Post-conditions
+
+* A post-condition is a relationship between the before and after states of an object or a set of objects
+* Post-conditions make precise statements about what happens in an action, even at an abstract level.
+
+[source,ocl]
+----
+UC::teach(student, teacher, skill)
+post:
+--this skill has been added to the student’s accomplishments
+student.accomplishments =
+student.accomplishments@pre->including(skill).
+----
+
+[.columns.is-vcentered]
+== Post-conditions introduce new terms
+
+[.column.is-one-third]
+--
+image::student-skills.png[height=400px,align=center]
+
+* *New terms*: associations, attributes, or objects.
+--
+
+[.column.is-two-thirds]
+--
+[source,ocl]
+----
+UC::teach(student, teacher, skill)
+post:
+--this skill has been added to the student’s accomplishments
+student.accomplishments =
+student.accomplishments@pre->including(skill).
+----
+--
+
+[.notes]
+--
+Stars indicate that every student can have any number of accomplishments
+Use of stick figure is optional … stick is indicative that Student may be one of many roles
+--
+
+== Types of Actions
+
+
+Use Cases:: abstract actions that describe the behavior of a system in terms of a set of Interactions. 
+Use Cases are composed of Activities.
+
+Activities:: a refined action that have a distinguished initiator and receiver.
+
+Operations:: actions that have just 1 participant. The initiator is unknown. 
+
+
+== Associations
+
+* In Domain Analysis, Associations represent real world relationships, not necessarily logical ones.
+* Associations just exist.
+* The use of associations provides:
+** A vocabulary for the actions (the static model).
+** The need objects for a given action (the dynamic model).
+
+[.notes]
+--
+Associations just exist, we don’t have to say how.
+--
+
+[.columns.is-vcentered]
+== Domain Model
+
+[.column.is-one-third]
+--
+* Represents conceptual classes, associations and attributes.
+* Uses a simplified UML Class Diagram Notation.
+--
+
+[.column.is-two-thirds]
+--
+.Domain Model (Incomplete)
+[plantuml, align=center]
+....
+package "Seminar System" {
+class Instructor {
+	name : String
+}
+class "Instructor Outage" as outage
+class Date {
+	day : Integer
+	month : Integer
+	year : Integer
+}
+class Course
+class "Course Run" as run
+class Vacation
+class Subject {
+	title : String
+}
+class Client {
+	name : String
+}
+
+Instructor "1" - "*" outage
+outage <|-- run
+outage <|-- Vacation
+
+Instructor -- Course
+Course "*" -- "1" Subject
+Course "1" - "*" run
+
+outage -> "begin" Date
+outage -> "end" Date
+run "*" -- "*" Client
+}
+....
+--
+
+== Static Invariants
+
+* A static invariant is a condition that should always be true, at least between the execution of any action.
+* They are written by following the links from a given starting point.
+* They are described informally and written in a simple language of boolean expressions (OCL).
+
+== Static Invariant Example
+
+
+The analyst has decided that vacation and course run are
+both kinds of instructor outage (instructor not available)
+
+[source, ocl]
+----
+inv -- for every course, its instructor’s qualifications must include the course
+
+inv: instructor.qualifications->includes(Course)
+----
+
+[.impact]
+== Analysis Process
+
+
+[.columns.is-vcentered]
+== Steps
+
+[.column.is-half]
+--
+.Analysis Process
+[plantuml, slign=center]
+....
+@startuml
+start
+fork
+  :Identify Classes;
+fork again
+  :Identify Actions;
+fork again
+  :Identify Attributes;
+fork again
+  :Identify Datatypes;
+end fork
+stop
+@enduml
+....
+--
+
+[.column.is-half]
+--
+* Identify Conceptual Classes.
+* Identify Actions.
+* Identify Attributes.
+* Identify Datatypes.
+--
+
+== Identifying Conceptual Classes
+
+
+* Identify Nouns and Noun Phrases in descriptions:
+** Existing procedures, standards documents, software, and user-manuals.
+** Observation and interviews.
+* Existing models: relational, ER, etc.
+* Existing code.
+* Existing batch-mode systems.
+* Feedback from prototypes, scenarios, models, storyboards, etc.
+
+[.notes]
+--
+* Existing procedures, standards documents, software, and user-manuals: where these do exist, they should be consulted. But keep in mind that procedures as written often do not reflect the actual operations. User-manuals for existing systems are a rich source of information. They act as a key input to * reverse-engineering an abstract model of a system; and therefore, of a business.
+* Observation and interviews: actual observation of procedures at work, combined with interviews with the persons involved in these procedures. Techniques such as CRC cards can be very effective at eliciting information on as-is processes.
+* Existing relational or E-R models: these provide a quick start on the terminology and some of the candidate object types in the business. However, due to the mores or normalization and the exclusive focus on stored data, these models can often be considerably simplified to build a type model. Where used, triggers and stored procedures often encode many business rules.
+* Existing batch-mode systems: often those late-night Cobol batch jobs encode critical sets of business rules. Many of these rules can be captured as time-dependent static invariants on the type model (the batch-job cuts in to make sure no objects will be in violation of these invariants, come sunrise) or as effect invariants, of the form “any time this thing has changed, that other thing must be triggered”.
+* Feedback from prototypes, scenarios, models: as always, any “live” media pro- vides very valuable feedback and validation of models being built. For example, storyboards, prototypes of UI screens, CRC-card based scenarios, and model walkthroughs, can all be used.
+--
+
+== Common Candidates
+
+* Tangible objects, Descriptions, Roles, Places, Transactions, Containers, Systems, Abstract nouns, Rules, Organizations, Events, Processes, Written Materials, Catalogs, Records, Financial Instruments, and Services.
+
+== Filtering
+
+* Different phrases may represent the same concept: remove redundant concepts (synonyms).
+* Remove concepts that are ambiguous, vague, irrelevant.
+
+== Identifying Actions (Use Cases, Activities, Operations)
+
+* For each conceptual class identified previously, ask the following questions:
+** What do you do?
+** Whom do you deal with?
+* Every time a new _verb_ appears, a new action type is identified.
+
+== Relating Action Types and Classes
+
+* Action Types are not assigned to objects from the beginning.
+* Steps:
+** What happens.
+** Which object is responsible for initiating what happens.
+** How it is done.
+
+== Discovering new Classes
+
+* For each action type identified, ask:
+** Who participates in this action?
+** What is the impact on their state?
+* Answers to these questions lead to new conceptual classes and to new post-conditions.
+
+== Identifying Associations
+
+* New conceptual classes and post conditions lead to associations and attributes, which help to illustrate the action effects.
+* For each new conceptual class identified, ask:
+. What actions affect it?
+. What actions does it affect?
+* Traverse up and down the abstraction tree.
+
+== Identifying Attributes
+
+* New conceptual classes and post-conditions also lead to new attributes.
+* For each new conceptual class identified, ask:
+. How can it be identified?
+. What properties are related to it?
+* Attributes are logical properties of objects.
+* Attributes should be simple.
+
+[.notes]
+--
+After establishing classes based on the concepts of use case scenarios, we examine the actions to discover new attributes
+--
+
+== Identify Datatypes (1/2)
+
+* Use Datatypes instead of Primitive types, such as String or Integer, if:
+. It has several parts/sections (phone number, name, etc.).
+. It has simple operations, such as parsing and validation (credit card number, social security number, etc.).
+. It has other attributes (a promotional price with start and end dates).
+
+//[%notitle]
+== Identify Datatypes (2/2)
+
+* Use Datatypes instead of Primitive types, such as String or Integer, if:
+** It has a quantity and a unit (a duration has a unit of time).
+** It is widely used as a domain identifier:
+*** International Standard Book Number (ISBN).
+*** European Article Number (EAN).
+
+[.impact]
+== Part IV: Best Practices
+
+include::{includedir}/analysis-best-practices.adoc[]
+
+[.impact]
+== Part V: Analysis Patterns
+
+include::{includedir}/analysis-patterns.adoc[]
+
+[.impact]
+== Part VI: Analysis Techniques
+
+include::{includedir}/analysis-techniques.adoc[]
+
+[.impact]
+== Part VI: Conclusion
+
+== Conclusion
+
+* Domain Analysis is related to the problem, not to the solution.
+* Main goals: Understand the problem and improve reuse.
+* Techniques: Snapshots, Use Cases, User Stories, etc.
+
+== Final Quotes
+
+[quote, A. Einstein]
+Things must be as simple as possible, but no simpler.
+
+[quote, A. de St-Exupéry]
+Un bon modèle n'est pas un modèle où l'on ne peut plus rien ajouter, mais un modèle où on ne peut plus rien enlever.
+
+[quote]
+An incomplete model is not a simple model.
+
+== Further Readings
+
+* http://wirfs-brock.com/blog/2013/02/27/why-domain-modeling/[Why Domain Modeling?]
+
+[bibliography]
+== References
+
+- [[[Arango:1989]]] G. Arango and R. Prieto-Diaz. Domain analysis: Concepts and research directions. In R. Prieto-Diaz and G. Arango, editors, Domain Analysis: Acquisition of Reusable Information for Software Construction. IEEE Computer Society Press, May 1989.
+
+- [[[Novak]]] Novak, J. D. (1991). Clarify with concept maps. The Science Teacher, 58(7):45-49.
+
+- [[[Catalysis]]] Objects, components, and frameworks with UML: the Catalysis Approach, by Desmond D'Souza and Alan Wills. Addison Wesley, 1998.
+http://www.drdobbs.com/how-to-avoid-use-case-pitfalls/184414560
+
+- [[[Cockburn]]] Writing Effective Use Cases. Alistair Cockburn.
+
+- [[[Fowler]]] UML Distilled: A Brief Guide to the Standard Object Modeling Language. Martin Fowler.
+
+- [[[Fowler:97]]] Fowler, M., (1997) Analysis Patterns – Reusable Object Models, Indianapolis: Addison Wesley.

@@ -1,0 +1,212 @@
+
+= Brève introduction au Génie Logiciel
+
+L'objectifs de ce chapitre sont de comprendre la complexité inhérente aux systèmes logiciels modernes,
+ainsi que d'avoir un aperçu des solution proposées: 
+(i) la séparation des préoccupations;
+(ii) la continuité technique: des modèles aux programmes; et
+(iii) la continuité d'activités: des exigences à la livraison du produit et ensuite à son évolution.
+
+== Introduction
+
+Avant de nous intéresser à la définition du terme "Génie logiciel", ainsi qu'à ses aboutissements,
+je me permets de revenir sur l'histoire de la comtesse Ada Lovelace, considérée comme la première 
+programmatrice de l'histoire.
+
+.Ada Lovelace
+[link=https://en.wikipedia.org/wiki/Ada_Lovelace] 
+image::https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ada_Lovelace_portrait.jpg/440px-Ada_Lovelace_portrait.jpg[Ada Loveace,float="right",align="center",width=300px]
+
+En 1843, âgée de de 28 ans et invalide en raison de la rougeole, Ada traduit en anglais l'article de 
+Frederico Luigi de Menabrea, "Sketch of the Analytical Engine Invented by Charles Babbage".
+Dans sa traduction, Ada ajoute plusieurs notes à l'article original.
+La note *G*, en particulier, décrit un algorithme détaillé pour calculer les numéros de Bernoulli, grâce à la machine analytique. 
+
+.Lovelace's diagram from "note G", the first published computer algorithm
+[link=https://en.wikipedia.org/wiki/Ada_Lovelace#/media/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg]
+image::http://www.sophiararebooks.com/pictures/3544a.jpg[size=contain, align="center"]
+
+En écrivant cet algorithme, Ada a réalisée l'activité qui est au cœur du processus d'ingénierie logiciel:
+la traduction d'une formule connue vers un algorithme prêt à être mis en œuvre.
+En d'autre termes, passer du domaine du problème au domaine de la solution informatisée.
+
+
+//=== Définition de Génie logiciel
+
+Le terme "Génie logiciel" est apparu pour la première fois lors d'une conférence de l'OTAN en 1968,
+dans le but de motiver des discussions autour de la "crise du logiciel" décriée à l'époque.
+Cette crise reflétait le contraste entre la demande croissante d'artefacts logiciels et la mauvaise qualité des logiciels développés à l'époque.  
+
+La référence à l'ingénierie est claire: on souhaite appliquer les principes d'ingénierie à la construction d'artefacts logiciels.
+Pour faire un parallèle avec la définition d'_ingénierie_, le Génie logiciel est la discipline, l'art, la compétence et la profession qui consiste à acquérir et à appliquer des connaissances scientifiques, 
+mathématiques, économiques, sociales et pratiques, afin de concevoir et de construire des logiciels.
+
+[quote, Wikiquote]
+____
+Engineering is the discipline, art, skill and profession of acquiring and applying scientific, mathematical, economic, social, 
+and practical knowledge, in order to design and build structures, machines, devices, systems, materials and processes.
+____
+
+Une définition plus précise et communément acceptée est donnée par le <<SWEBOK>>, qui définit "Génie Logiciel" (GL) comme l'application d'une approche systématique, disciplinée
+et quantifiable à la conception, au développement, à l'exploitation et à la maintenance de logiciels, ainsi qu'à l'étude des ces approches.
+
+[quote, Software Engineering Body of Knowledge]
+____
+Software engineering (SE) is the application of a systematic, disciplined, quantifiable approach to the design, 
+development, operation, and maintenance of software, and the study of these approaches; 
+that is, the application of engineering to software <<SWEBOK>>
+____
+
+Essayons de comprendre cette définition.
+Une approche _systématique_ est une approche qui suit une méthode, avec rigueur et précision. 
+Une approche qui est réalisé en suivant un plan fixe.
+Une approche _disciplinée_ est une une approche qui montre une forme controlée de comportement.
+Une approche _quantifiable_ est une approche dont la qualité est mesurable: de l'entrée jusqu'à la sortie. 
+
+Il ne s'agit donc plus de simplement de développer un artefact logiciel à partir d'un besoin,
+mais de le faire de manière disciplinée et mesurable, de manière à assurer la qualité tout au long du processus de développement.
+
+De son côté, David Parnas donne une définition plus inhabituelle: le Génie logiciel est 
+la construction multi-personne de programmes multi-versions.
+
+[quote, David Parnas, 2011]
+____
+The multi-person construction of multi-versions programs.
+____
+
+Le diagramme d'activités de la  <<fig:processus-developpement>> illustre d'une manière très simple le processus d'ingénierie d'un logiciel:
+elle permet la transformation des besoins des utilisateurs en un artefact logiciel.
+
+
+[[fig:processus-developpement]]
+.Diagramme d'activités UML - Le processus d'ingénierie vu comme une activité UML
+[plantuml,align="center",width=200px]
+----
+
+partition "Software Engineering Approach" {
+	start
+	: User Needs |
+	: Software Development Process;
+	: Software Artifact |
+	stop
+}
+----
+
+Le processus de développement d'un logiciel comprend plusieurs activités, de la compréhension des besoins des utilisateurs
+au déploiement en production d'un logiciel, et postérieurement son évolution et sa fin de vie.
+
+[IMPORTANT]
+.Activités et non étapes
+====
+Ici, on parle d'*activité* et non pas d'*étape* pour souligner le fait que le processus de développement n'est pas une suite bien définie.
+Bien que certaines activité soient plus présentes au début du processus et d'autres plus à la fin de ce processus,
+les activités peuvent se réaliser en parallèle.
+====
+
+
+//=== Activités 
+
+Le processus de développement comprend différentes activités et sous-activités, qui peuvent varier selon 
+l'approche (ou méthode) de développement adopté ou selon le produit réalisé.
+En général, au moins cinq  activités de base font partie de tous les processus de développement logiciel:
+
+. La spécification des exigences
+. La conception 
+. La construction 
+. La validation et
+. L'évolution
+
+La *spécification des exigences* définit ce que le logiciel _doit_ faire.
+La *conception*, de sont côté, définit l'organisation du logiciel et de ses données.
+La *construction* traduit cette organisation en un code utile et fonctionnel. 
+La *validation* teste le logiciel pour détecter les bogues et vérifier qu'il répond aux exigences spécifiées auparavant.
+Enfin, l'*évolution* concerne la modification du logiciel après sa mise en service.
+
+Toutes ces activités sont fondées sur certains *principes*, utilisent des *techniques* et des *notations*, 
+suivent des *méthodes de développement* et sont supportés par des *outils*.
+La <<fig:composants-gl>> résume le lien entre les différents constituants du Génie logiciel.
+
+[[fig:composants-gl]]
+.Différents constituants du Génie logiciel, <<Ghezzi>>
+image::ghezzi.png[width=200px, align=center]
+
+Les principes sont la base du génie logiciel: décomposition, abstraction, cohésion, etc.
+Les techniques englobent les bonnes pratiques, comme les cas d'utilisation effectifs, 
+ainsi que des techniques de réutilisation comme les patrons logiciels et les cadres d'application.
+Les notations, comme UML, suivent des standards qui normalisent les descriptions et spécifications.”
+Les méthodes de développement sont des ensemble de règles qui pilotent et guident les activités,
+comme les méthodes agiles ou le processus unifié.
+Enfin, les outils permettent l'automatisation des techniques et des méthodes de développement.
+
+== La complexité des logiciels modernes
+
+//include::{includedir}/modern-software.adoc[]
+
+== Le génie logiciel basé sur les modèles
+//include::{includedir}/mbse.adoc[]
+
+== Le processus de développement logiciel 
+//include::{includedir}/development-process.adoc[]
+
+
+== Conclusion
+
+== Models rather than Code
+
+* A model is a simplification (abstraction) of the reality.
+* We build models to better understand a system behavior.
+* We need to model complex systems because we are unable to understand them globally. 
+* The code does not simplify the reality.
+
+== Best Practices
+  
+* Develop software iteratively
+* Manage requirements
+* Use component-based architectures
+* Visually model software
+* Verify software quality
+* Control changes to software
+
+=== Develop Software Iteratively  
+
+Given today’s sophisticated software systems, it is not possible to sequentially first define the entire problem, design the entire solution, build the software and then test the product at the end. An iterative approach is required that allows an increasing understanding of the problem through successive refinements, and to incrementally grow an effective solution over multiple iterations. The Rational Unified Process supports an iterative approach to development that addresses the highest risk items at every stage in the lifecycle, significantly reducing a project’s risk profile. This iterative approach helps you attack risk through demonstrable progress frequent, executable releases that enable continuous end user involvement and feedback. Because each iteration ends with an executable release, the development team stays focused on producing results, and frequent status checks help ensure that the project stays on schedule. An iterative approach also makes it easier to accommodate tactical changes in requirements, features or schedule.
+
+=== Manage Requirements 
+
+The Rational Unified Process describes how to elicit, organize, and document required functionality and constraints; track and document tradeoffs and decisions; and easily capture and communicate business requirements. The notions of use case and scenarios proscribed in the process has proven to be an excellent way to capture functional requirements and to ensure that these drive the design, implementation and testing of software, making it more likely that the final system fulfills the end user needs. They provide coherent and traceable threads through both the development and the delivered system.
+
+=== Use Component-based Architectures 
+
+The process focuses on early development and baselining of a robust executable architecture, prior to committing resources for full-scale development. It describes how to design a resilient architecture that is flexible, accommodates change, is intuitively understandable, and promotes more effective software reuse. The Rational Unified Process supports component-based software development. Components are non-trivial modules, subsystems that fulfill a clear function. The Rational Unified Process provides a systematic approach to defining an architecture using new and existing components. These are assembled in a well-defined architecture, either ad hoc, or in a component infrastructure such as the Internet, CORBA, and COM, for which an industry of reusable components is emerging.
+
+=== Visually Model Software
+
+The process shows you how to visually model software to capture the structure and behavior of architectures and components. This allows you to hide the details and write code using “graphical building blocks.” Visual abstractions help you communicate different aspects of your software; see how the elements of the system fit together; make sure that the building blocks are consistent with your code; maintain consistency between a design and its implementation; and promote unambiguous communication. The industry- standard Unified Modeling Language (UML), created by Rational Software, is the foundation for successful visual modeling.
+
+=== Verify Software Quality 
+
+Poor application performance and poor reliability are common factors which dramatically inhibit the acceptability of today’s software applications. Hence, quality should be reviewed with respect to the requirements based on reliability, functionality, application performance and system performance. The Rational Unified Process assists you in the planning, design, implementation, execution, and evaluation of these test types. Quality assessment is built into the process, in all activities, involving all participants, using objective measurements and criteria, and not treated as an afterthought or a separate activity performed by a separate group.
+
+=== Control Changes to Software 
+
+The ability to manage change is making certain that each change is acceptable, and being able to track changes is essential in an environment in which change is inevitable. The process describes how to control, track and monitor changes to enable successful iterative development. It also guides you in how to establish secure workspaces for each developer by providing isolation from changes made in other workspaces and by controlling changes of all software artifacts (e.g., models, code, documents, etc.). And it brings a team together to work as a single unit by describing how to automate integration and build management.
+
+
+== Conclusion
+
+* Software engineering is the application of engineering principles to software development. 
+* Software Systems are becoming bigger and more complex: real-time, distributed, large, critical, embedded, pervasive, dynamic, adaptive, scalable, elastic, etc.
+* Model-based software engineering uses models and concerns to allow abstraction and master the complexity of modern software.
+
+[bibliography]
+== References
+
+- [[[SWEBOK]]] P. Bourque and R.E. Fairley, eds., Guide to the Software Engineering Body of Knowledge, Version 3.0, IEEE Computer Society, 2014; https://www.computer.org/education/bodies-of-knowledge/software-engineering[www.swebok.org].
+
+- [[[Ghezzi]]] Carlo Ghezzi, Mehdi Jazayeri, and Dino Mandrioli. Fundamentals of Software Engineering, 2nd edition. 2002.
+
+- [[[Rothenberg]]] Jeff Rothenberg, The Nature of Modeling, 1989.
+
+- [[[Royce]]] Winston W. Royce, Managing the Development of Large Software Systems, 1970.
+
+- [[[Bohem]]] Barry Boehm, Spiral Development: Experience, Principles, and Refinements.  Edited by Wilfred J. Hansen. Spiral Development Workshop February 9, 2000. http://www.sei.cmu.edu/reports/00sr008.pdf[Carnegie Mellon University].

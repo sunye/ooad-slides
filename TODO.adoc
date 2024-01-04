@@ -1,0 +1,16 @@
+= TODO
+
+
+== Effective Use cases
+
+- Do not describe the template, describe main scenario first and then the rest
+- Explain the difference between use cases for requirements and use cases for domain analysis
+
+== Requirement engineering
+
+- The presentation lacks more specific examples: use cases (functional requirements), non-functional requirements
+
+== Architecture
+
+- Development view: explain NeoEMF code organization, separation of Modules/Artifacts (enter into details)
+

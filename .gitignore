@@ -1,0 +1,7 @@
+node_modules
+target
+.vscode
+.bundle
+.DS_Store
+Gemfile.lock
+.asciidoctor/

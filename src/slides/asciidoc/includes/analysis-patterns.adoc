@@ -1,0 +1,88 @@
+[.columns.is-vcentered]
+== Items and Descriptors
+
+[.column.is-half]
+image::book-copy.png[align=center,height=600px]
+
+[.column]
+--
+* Distinguish items and their descriptors:
+** Cars
+** Flights
+** Films and DVD.
+--
+
+[.notes]
+--
+When a manufacturer launches a new “car”, it is not the same as the “car” someone buys.
+A flight someone took is not the same as a flight on a timetable.
+--
+
+[.columns.is-vcentered]
+== Invariants from Association Loops
+
+[.column.is-half]
+--
+* An invariant is a condition that should always be true.
+* Association loops provide an excellent context for invariants.
+--
+
+[.column]
+image::bank-account-card.png[align=right]
+
+[.notes]
+--
+A static invariant is a condition that should always be true, at least between the execution of any action.
+Whenever you notice a loop in the static type diagram, ask yourself if there is any applicable invariant 
+--
+
+[.columns.is-vcentered]
+== Quantity 
+
+[.column.is-half]
+--
+* Separate quantities from units.
+--
+
+[.column]
+--
+image::quantity-unit.png[align=right]
+
+image::money-currency.png[align=right]
+--
+
+[.columns.is-vcentered]
+== Range
+
+[.column.is-half]
+--
+* Range of values as a single object.
+* For instance: Oct 22-25.
+--
+
+[.column]
+image::range.png[align=right]
+
+[.columns.is-vcentered]
+== Temporal Properties
+
+
+[.column.is-half]
+--
+.Modeling concepts that change with time:
+* Contract and Contract Version.
+* Marriage.
+--
+
+[.column]
+--
+image::temporal.png[align=right,height=600px]
+
+See also: http://www.manfred-lange.com/publications/TimeTravel.pdf[«Time Travel: A Pattern Language for Values that Change»]
+--
+
+== Recurring Events
+
+image::recurring-events.png[align=center]
+
+See also: https://martinfowler.com/apsupp/recurring.pdf[«Recurring Events for Calendars»]

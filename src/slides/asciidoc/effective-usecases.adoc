@@ -1,0 +1,494 @@
+include::../common/commons.adoc[]
+= Effective Use Cases
+
+[.subtitle]
+MLE 2022 -- October 2022
+
+[.authors]
+****
+[.author]
+--
+
+[.name]
+**https://sunye-g.univ-nantes.io[Gerson Sunyé]**
+--
+[.institution]
+https://naomod.github.io[Nantes Software Modeling Group]
+
+LS2N -- Nantes Université
+****
+
+== Effective Use Cases 
+
+* Technique for describing **Use Cases** in a textual format
+* Proposed by Alistair Cockburn in 2000 <<EUC>>
+* Useful for: 
+** Domain analysis 
+** Functional requirement specification
+
+[TIP]
+====
+**Main idea**: A Use Case is a text: writing good Use Cases is a question of _style_.
+====
+
+[.columns.is-vcentered]
+== What Are Use Cases? (1/2)
+
+[.column]
+.In Domain Analysis
+* Use Cases represent interactions between *real-world* objects.
+
+[.column]
+.In Requirement Specification:
+* A Use Case is a particular way of using a *System*.
+* A set of interactions between a *System* and one or more *Actors*.
+
+== What Are Use Cases? (2/2)
+
+.In both activities:
+* Use Cases are represented by UML Interaction Diagrams (called *scenarios* in domain analysis).
+
+[.columns.is-vcentered]
+== Use Cases for Domain Analysis
+
+[.column]
+[plantuml]
+....
+allowmixing
+
+actor "Teacher" as teacher
+actor "Student" as student
+class "Classroom" as classroom
+
+usecase "Teaches" as teaches
+
+student - teaches
+teaches - teacher
+teaches -- classroom
+....
+
+[.column]
+.The compilation of all Use Cases describes the domain behavior «as is»
+* They describe a set of interactions between between domain objects
+
+
+[.columns.is-vcentered]
+== Use Cases for Requirement Specification
+
+[.column]
+--
+.Use Case Diagram
+[plantuml]
+....
+left to right direction
+
+package System {
+    usecase "Schedule Course" as schedule
+    usecase "Announce Exam" as exam
+}
+
+actor "Teacher" as teacher
+
+teacher --> schedule
+teacher --> exam
+....
+--
+
+[.column]
+.The compilation of all Use Cases prescribes informally the services that will be provided by the System.
+* They provide a description of the functional requirements.
+* They can drive the progression of an iterative development model.
+
+[.columns.is-vcentered]
+== Identifying Actors
+
+[.column]
+[plantuml]
+....
+left to right direction
+skinparam actorStyle Hollow
+
+actor Student
+actor Teacher
+actor Manager
+....
+
+[.column]
+* Actors represent *roles* that users adopt
+* Actors *are not* Users: a same user may have different roles
+
+
+[.columns.is-vcentered]
+== Identifying Use Cases
+
+[.column.is-one-half]
+--
+.Use Cases are complex operations.
+* They are described by *several interactions*.
+* Typically, *CRUDS are bad choices*: simple operations, realized by the same actor to reach a single goal within the same security level.
+--
+
+[.column]
+--
+.Bad Choices
+[plantuml]
+....
+left to right direction
+actor "Email User" as user
+package "Email Client" as client {
+    usecase "Create Email" as create
+    usecase "Read Email" as read
+    usecase "Update Email" as update
+    usecase "Delete Email" as delete
+}
+user --> create
+user --> read
+user --> update
+user --> delete
+....
+--
+
+
+[.columns.is-vcentered]
+== Use Cases should be named using the domain terminology
+
+[.column]
+[plantuml]
+....
+left to right direction
+actor "Email User" as user
+package "Email Client" as client {
+    usecase "Write Email" as write
+    usecase "Process Email" as process
+}
+user --> write
+user --> process
+....
+
+[.column.is-one-half]
+--
+* Differentiate Use Case from interactions.
+* An Use Case is a set of interactions.
+* An interaction can be seen as an instance of an Use Case (Class/Object analogy).
+--
+
+
+== Use Case Description
+
+* Use Cases are essentially text.
+* They can follow different templates:
+** Rational Unified Process.
+** Cockburn.
+
+[.impact]
+== Use Case Template (Cockburn)
+
+
+== Headers
+
+[cols="30s,70n",options="header", frame=sides]
+|===
+|*Item* |*Description* 
+| #
+| Use Case number (identifier)
+| Use Case	
+| Name: it should be the goal as a short active verb phrase
+| Goal in Context 
+| A longer statement of the goal, if needed
+| Scope	
+| What system is being considered black-box under design
+| Level	
+| One of: Summary, Primary task, Subfunction
+| Priority{empty}footnote:requirements[Requirements only]	| How critical to the system / organization
+| Frequency{empty}footnote:requirements[]	| How often it is expected to happen
+| Performance Target{empty}footnote:requirements[]	| The amount of time this use case should take
+|===
+
+== Success and Failure Conditions
+
+[cols="30s,70n",options="header", frame=sides]
+|===
+|*Item* |*Description* 
+| Success End Condition	
+| What should be verified after the Use Case 
+| Failed End Condition	
+| A condition that states that the Use Case has failed
+|===
+
+== Actors
+
+[cols="30s,70n",options="header", frame=sides]
+|===
+|*Item* |*Description* 
+| Primary Actor 
+| A role name for the primary actor, or description
+
+| Channel to primary actor{empty}footnote:requirements[Requirements Only]
+| How the primary actor is contacted
+
+| Secondary Actors
+| Other concerned actors
+|===
+
+
+== Pre- and Post-Conditions
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| Trigger	| Event that triggers this Use Case
+| Pre-conditions | The state of the system and its surroundings that is required before the use case starts.
+| Post-conditions | The state of the system should be  after the use case ends.
+|===
+
+A precondition is  
+
+== Main Success Scenario
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+|Main success scenario	
+a|
+. Description of Initial Action
+** Description of a parallel sub-action
+** Description of another parallel sub-action 
+. Description of Action 2
+. (…)
+. Description of the Last Action
+|===
+
+== Extensions
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| Extensions	
+a| . <condition> : <action or use-case>
+   . <condition> : <action or use-case>
+|===
+
+== Sub-Variations
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| Variations	
+a| . <action or use-case>
+   . <action or use-case>
+|===
+
+== Relationships between Use Cases
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+|Superordinate Use Case	| optional, name of use case that includes this one
+|Subordinate Use Cases	| optional, depending on tools, links to sub.use cases
+|===
+
+
+== Other Items
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| Open Issues	| Unanswered questions
+| Schedule{empty}footnote:requirements[Requirements Only]	
+| Date or Release version
+| Constraints	|
+| Annexes	
+| References to documents that help understanding this Use Case
+|===
+
+
+[.impact]
+== Description of Use Cases
+
+== Main Scenario Example
+
+.Main Success Scenario	
+. Buyer calls in with a purchase request.
+. Company captures buyer's name, address, requested goods, etc.
+. Company gives buyer information on goods, prices, delivery dates, etc.
+. Buyer signs for order.
+. Company creates order, ships order to buyer.
+. Company ships invoice to buyer.
+. Buyers pays invoice.
+
+== Main Scenario
+
+.Tips
+* Focus on the main scenario.
+* *Avoid conditionals*: put alternative behaviors in the extensions, rather than in if statements in the main body.
+* Make sure the actor is visible in each step.
+* Write full sentences with active verb phrases, in the present tense.
+
+[.columns.is-vcentered]
+== Extension Points
+
+[.column.is-one-third]
+* An extension is an optional step that can be added to the main scenario
+* They describe *conditional behaviors* in the main scenario
+
+[.column]
+.Extension Example
+* 3a. Company is out of one of the ordered items:
+* 3a1. Renegotiate order.
+* 4a. Buyer pays directly with credit card:
+* 4a1. Take payment by credit card (use case 44)
+* 7a. Buyer returns goods:
+* 7a. Handle returned goods (use case 105)"
+
+[.columns.is-vcentered]
+== Sub-Variations
+
+[.column.is-one-third]
+.A variation either
+* describes some choices available for a given step in the main scenario, or
+* replaces one or more steps in the main scenario with something else.
+
+[.column]
+.Variation Example
+1. Buyer may use phone in, fax in, use web order form, electronic interchange
+7. Buyer may pay by cash or money order check
+
+== Headers
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| # | 5
+| Use Case | Buy Goods
+| Goal in Context | Buyer issues request directly to our company, expects goods shipped and to be billed.
+| Scope	| Company
+| Level	| Summary
+| Priority	| top
+| Frequency	| 200/day
+| Performance Target | 5 minutes for order, 45 days until paid.
+|===
+
+
+== Success and Failure Conditions
+
+|===
+|*Item* |*Description* 
+|Success End Condition |	Buyer has goods, we have money for the goods.
+|Failed End Condition | We have not sent the goods, Buyer has not spent the money.
+|===
+
+== Actors
+
+[cols="30s,70n", frame=sides]
+|===
+|*Item* |*Description* 
+| Trigger	| Purchase request comes in.
+| Primary Actor	  | Buyer, any agent (or computer) acting for the customer.
+| Channel to primary actor	| May be phone, file or interactive.
+| Secondary Actors | Credit Card company, the Company, bank, shipping service
+|===
+
+== Pre- and Post-Conditions
+
+[cols="30s,70n",frame=sides]
+|===
+|*Item* |*Description* 
+| Pre-conditions	| We know Buyer, his address, etc.
+| Post-conditions |
+|===
+
+== Relationships between Use Cases
+
+[cols="30s,70n",frame=sides]
+|===
+|*Item* |*Description* 
+| Superordinate Use Case	| Manage customer relationship (use case 2)
+| Subordinate Use Cases	
+a| 
+* Create order (use case 15)
+* Take payment by credit card (use case 44)
+* Handle returned goods (use case 105)
+|===
+
+[plantuml]
+....
+usecase "2 - Manage customer relationship" as UC2
+usecase "5 - Buy Goods" as UC5
+usecase "15 - Create Order" as UC15
+usecase "44 - Take payment by Credit Card" as UC44
+usecase "105 - Handle returned goods" as UC105
+
+UC2 -> UC5  : << includes >>
+UC5 --> UC15 : << includes >>
+UC5 --> UC44 : << includes >>
+UC5 --> UC105 : << includes >>
+....
+
+
+== Other Items
+
+[cols="30s,70n",frame=sides]
+|===
+| Open Issues	
+a| 
+* What happens if we have part of the order?
+* What happens if credit card is stolen?
+| Schedule	Due Date: | release 1.0
+| Constraints	|
+| Annexes |
+|===
+
+[.impact]
+== Conclusion
+
+== Iterate
+
+* Good Use Cases need several iterations.
+** It is virtually impossible to write a complete Use Case at once. 
+** Use first versions as a base for discussions and improvements. Compare models.
+* Stop before reaching perfection.
+
+
+[.notes]
+-- 
+Discuss with clients, colleagues, etc.
+Know when to stop before reaching perfection:
+consideration quality (accuracy level), costs, deadlines.
+enslavement to the development process.
+--
+
+
+== Cockburn’s Writing Reminders
+
+. Start from the top and create a coherent story line. 
+. Name the use cases with short verb phrases that announce the goal to be achieved.
+. Be concise yet pertinent (avoid long documents).
+
+
+[%notitle]
+== Cockburn’s Writing Reminders 2
+
+[start=6]
+
+. Identify the correct goal.
+. Include sub use cases, use UML «include» relationships to represent them.
+. Start from the trigger, continue until the goal is delivered or abandoned.
+
+
+
+== Describing Functional Requirements
+
+.Functional Requirements
+* Aim quality targets: costs, deadlines, etc.
+
+* Use Cases and User Interfaces (UI) should be different, independent things.
+** Use storyboards (or other techniques) to model UI.
+** Avoid UI related actions. 
+*** For instance: "The user chooses in the List Box and clicks on the Validate button".
+
+IMPORTANT: Keep the GUI out!
+
+
+== References
+
+* [[[EUC, 1]]] Alistaire Cockburn. "Writing Efective Use Cases". Addison Wesley, 2000.

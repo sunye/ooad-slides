@@ -1,0 +1,469 @@
+[.columns]
+
+== Design Principles
+
+[.column.is-one-half]
+--
+. Decomposition 
+. Abstraction 
+. Information concealment 
+. Cohesion 
+. Decoupling 
+. Reusability
+--
+
+[.column, start=7]
+--
+. Reuse. 
+. Obsolescence anticipation 
+. Portability 
+. Testability 
+. Simplicity 
+. SOLID principles
+--
+
+[.notes]
+-- 
+. Decomposition 
+. Abstraction and information hiding  
+. Information concealment: dissimulation d’information.
+. Component modularity
+. Extensibility
+. Virtual machine architectures
+. Hierarchical relationships
+. Program families and subsets 
+--
+
+[.columns.is-vcentered]
+== Decomposition
+
+[.column]
+* Complexity control by the decomposition of problems into sub-problems.
+* Divide and conquer approach, common to all design techniques.
+
+[.column]
+[plantuml]
+....
+class Bicycle
+class Frame
+class Wheels
+class "Front Wheel" as front
+class "Rear Wheel" as rear
+ 
+Bicycle *- Wheels
+Bicycle *- Frame
+
+Wheels *- front
+Wheels *- rear
+
+Wheels -[hidden]- Frame
+front -[hidden]- rear
+....
+
+
+[.notes]
+--
+Trying to deal with something big all at once is normally much harder than dealing with a series of smaller things 
+Separate people can work on each part.
+An individual software engineer can specialize.
+Each individual component is smaller, and therefore easier to understand.
+Parts can be replaced or changed without having to replace or extensively change other parts.
+--
+
+
+== Abstraction
+
+* Complexity control by the amplification of the essential features and the suppression of the less important details. 
+* Allows to postpone design decisions. 
+* Types of abstraction: functional, structural, control, etc. 
+
+[.notes]
+-- 
+Functional abstraction: procedures, routines, etc.
+Structural abstraction: data
+Control abstraction: loops, iterations, threads
+Ensure that your designs allow you to hide or defer consideration of details, thus reducing complexity 
+* A good abstraction is said to provide information hiding  
+* Abstractions allow you to understand the essence of a subsystem without having to know unnecessary details  
+-- 
+
+////
+== Abstraction and classes
+
+* Classes are data abstractions that contain procedural abstractions 
+* Abstraction is increased by defining all variables as private.  
+* The fewer public methods in a class, the better the abstraction  
+* Superclasses and interfaces increase the level of abstraction  
+* Attributes and associations are also data abstractions. 
+* Methods are procedural abstractions  
+** Better abstractions are achieved by giving methods fewer parameters  
+////
+
+== Information Concealment
+
+* Important means to achieve abstraction.  
+* Design decisions that are likely to change should be hidden behind interfaces. 
+* Components should communicate only through well-defined interfaces. 
+* Interface should be specified by as little information as possible. 
+* If component internal decisions change, clients should not be affected. 
+
+[.notes]
+--
+Information dissimulation
+--
+
+== Typical Information Concealment
+
+* Data representation 
+** Data types, etc. 
+* Algorithms 
+** Data search and sorting  
+* Input and output formats 
+** Machine dependencies, e.g., byte-ordering, character codes 
+* Lower-level interfaces 
+** Ordering of low-level operations 
+* Policy/Mechanism separation 
+** Multiple policies for one mechanism. 
+** Same policy for multiple mechanisms. 
+
+[.notes]
+--
+Multiple policies for one mechanism: OS scheduling and virtual memory paging.
+Same policy for multiple mechanisms: e.g., reliable communication service can be provided by multiple protocols 
+--
+
+== Cohesion
+
+[quote]
+--
+Cohesion is a measure of the degree to which the elements of the module are functionally related. 
+--
+
+* Cohesion should be increased where possible.
+* Types of cohesion: functional, layer, de communicational, sequential, procedural, temporal, utility.
+
+[.notes]
+--
+- Cohesion is a measure of the degree to which the elements of the module are functionally related. It is the degree to which all elements directed towards performing a single task are contained in the component. Basically, cohesion is the internal glue that keeps the module together. A good software design will have high cohesion. 
+* A subsystem or module has high cohesion if it keeps together things that are related to each other, and keeps out other things
+** This makes the system as a whole easier to understand and change 
+* Type of cohesion:
+** Functional, Layer, Communicational, Sequential, Procedural, Temporal, Utility
+-- 
+
+== Keeping Together
+
+* All the code that performs a particular task (functional cohesion). 
+* All the code that provides or uses a set of related services (layer cohesion). 
+* All code that access or modify certain data (communicational cohesion). 
+* A sequence of operations, in which one operation provides input to the next (sequential cohesion). 
+* A set of operations that are used one after another (procedural cohesion). 
+* Operations that are performed at the same execution phase (temporal cohesion). 
+* Operations which cannot logically be placed in other cohesive units (utility cohesion). 
+
+[.notes]
+--
+Functional: and everything else is kept out.
+* i.e. when a module only performs a single computation, and returns a result, without having side-effects. 
+* Benefits to the system: 
+* Easier to understand 
+* More reusable 
+* Easier to replace 
+* Modules that update a database, create a new file or interact with the user are not functionally cohesive  
+Layer: and everything else is kept out.
+* The layers should form a hierarchy 
+* Higher layers can access services of lower layers,  
+* Lower layers do not access higher layers 
+* The set of procedures through which a layer provides its services is the application programming interface (API) 
+* You can replace a layer without having any impact on the other layers 
+* You just replicate the API    
+Communicational: and everything else is kept out.
+* A class would have good communicational cohesion  
+* if all the system’s facilities for storing and manipulating its data are contained in this class. 
+* if the class does not do anything other than manage its data. 
+* Main advantage:  When you need to make changes to the data, you  find all the code in one place  
+Sequential Cohesion: and everything else is kept out.
+* You should achieve sequential cohesion, only once you have already achieved the preceding types of cohesion.  
+Procedural Cohesion
+* Even if one does not necessarily provide input to the next.  
+* Weaker than sequential cohesion. 
+Temporal Cohesion
+* For example, placing together the code used during system start-up or initialization. 
+* Weaker than procedural cohesion 
+Utility Cohesion
+* A utility is a procedure or class that has wide applicability to many different subsystems and is designed to be reusable. 
+* For example, the java.lang.Math class. 
+--
+
+
+
+[.columns.is-vcentered]
+== Coupling
+
+[.column.is-one-half]
+--
+[quote]
+Coupling is the measure of the degree of interdependence between the modules. A good software will have low coupling. 
+
+* Coupling should be reduced where possible. 
+* Interdependencies impacts maintainability, testability, and simplicity.
+--
+
+[.column]
+--
+.The GNU Eiffel Compiler
+image::gnu-eiffel-compiler.png[align=center,height=800px]
+--
+
+[.notes]
+--
+Coupling occurs when there are interdependencies between one module and another 
+When interdependencies exist, changes in one place will require changes somewhere else.
+A network of interdependencies makes it hard to see at a glance how some component works.
+--
+
+== Types of Coupling
+
+Content:: when a class (module) modifies the content of another class. Violates encapsulation, Law of Demeter. 
+Common:: when classes share global variables. 
+Control:: when a parameter controls the behavior of an operation.  
+Stamp:: when a class of a component becomes the parameter type of another component. 
+Data:: when parameter types are primitive types.
+
+[%notitle]
+== Types of Coupling 2
+Operation call:: when an operation calls another. 
+Datatype use:: when a component uses a datatype defined in another component. 
+Merge or import:: when a component includes another (merge) or when a class imports another. 
+External:: when a component depends on external artifacts: operating system, hardware, libraries, etc. 
+
+[.notes]
+--
+Types of coupling:
+Content, 
+Common, Occurs whenever you use a global variable
+* All the components using the global variable become coupled to each other 
+* A weaker form of common coupling is when a variable can be accessed by a subset of the system’s classes 
+* e.g. a Java package  
+* Can be acceptable for creating global variables that represent system-wide default values  
+* The Singleton pattern provides encapsulated global access to an object  
+Control: Occurs when one procedure calls another using a ‘flag’ or ‘command’ that explicitly controls what the second procedure does
+* To make a change you have to change both the calling and called method 
+* The use of polymorphic operations is normally the best way to avoid control coupling  
+* One way to reduce the control coupling could be to have a look-up table 
+* commands are then mapped to a method that should be called when that command is issued  
+Stamp : Occurs whenever one of your application classes is declared as the type of a method argument 
+* Since one class now uses the other, changing the system becomes harder 
+* Reusing one class requires reusing the other 
+* Two ways to reduce stamp coupling, 
+* using an interface as the argument type 
+* passing simple variables  
+Data: le contraire de Stamp: Occurs whenever the types of method arguments are either primitive or else simple library classes 
+* The more arguments a method has, the higher the coupling  
+* All methods that use the method must pass all the arguments 
+* You should reduce coupling by not giving methods unnecessary arguments  
+* There is a trade-off between data coupling and stamp coupling 
+* Increasing one often decreases the other   
+Occurs when one routine (or method in an object oriented system) calls another 
+* The routines are coupled because they depend on each other’s behavior 
+* Routine call coupling is always present in any system.  
+* If you repetitively use a sequence of two or more methods to compute something 
+* then you can reduce routine call coupling by writing a single routine that encapsulates the sequence.  
+Datatype use
+* It occurs any time a class declares an instance variable or a local variable as having another class for its type.  
+* The consequence of type use coupling is that if the type definition changes, then the users of the type may have to change  
+* Always declare the type of a variable to be the most general possible class or interface that contains the required operations  
+Merge or Import
+* Occurs when one component imports a package 
+* (as in Java) 
+* or when one component includes another 
+* (as in C++).  
+* The including or importing component is now exposed to everything in the included or imported component. 
+* If the included/imported component changes something or adds something. 
+	▪	•This may raises a conflict with something in the includer, forcing the includer to change. 
+* An item in an imported component might have the same name as something you have already defined. 
+External: When a module has a dependency on such things as the operating system, shared libraries or the hardware 
+* It is best to reduce the number of places in the code where such dependencies exist. 
+* The Façade design pattern can reduce external coupling 
+--
+
+
+
+== Reducing Coupling
+
+* Dependencies among component should form a directed acyclic graph. 
+* Dependency between two components must follow the direction of stability (a component must always depend on a more stable one).
+
+[.notes]
+--
+An acyclic graph is more testable.
+--
+
+== Cohesion and Coupling
+
+image::cohesion-coupling.png[align=center]
+
+== Reusability
+
+* Reusability should be increased where possible. 
+* Components should be designed to work on different contexts. 
+* Generalize design as much as possible: 
+** Use Frameworks, Patterns, and UML Collaborations. 
+** Design the system to contain hooks. 
+* Keep the design as simple as possible 
+
+[.notes]
+--
+Design the various aspects of your system so that they can be used again in other contexts 
+* Generalize your design as much as possible  
+* Frameworks: code and design reuse 
+* Patterns: design knowledge reuse 
+* UML collaborations: structure reuse. 
+--
+
+== Reuse Analysis, Design, and Code
+
+* Reuse existing artifacts when possible, to take advantage of existing investment. 
+* Use Frameworks, Patterns, and UML Collaborations. 
+* Complementary to the principle of reusability.
+
+[.notes]
+--
+Design with reuse is complementary to design for reusability  
+Actively reusing designs or code allows you to take advantage of the investment you or others have made in reusable components 
+Cloning should not be seen as a form of reuse 
+* Frameworks: code and design reuse 
+* Patterns: design knowledge reuse 
+* UML collaborations: structure reuse. 
+--
+
+== Obsolescence Anticipation
+
+* Avoid: 
+** Immature technologies. 
+** Undocumented features. 
+** Software and Hardware without long-term support provision. 
+* Plan technology changes and adopt technologies that are supported by different vendors. 
+
+[.notes]
+--
+Plan for changes in the technology or environment so the software will continue to run or can be easily changed 
+Avoid using early releases of technology 
+Avoid using software libraries that are specific to particular environments 
+Avoid using undocumented features or little-used features of software libraries 
+Avoid using software or special hardware from companies that are less likely to provide long-term support 
+Use standard languages and technologies that are supported by multiple vendors 
+-- 
+
+== Portability
+
+* Develop on and for different platforms. 
+* Avoid platform-specific frameworks or libraries. 
+
+
+== Testability
+
+* The internal state of a component should be accessible by external programs. 
+* Design components to be used directly by external clients, without user interfaces. 
+
+
+== Simplicity
+
+* The KISS principle [US Navy, 1960]: 
+** Keep it simple, stupid! 
+* Most systems work best if they are kept simple rather than made complicated 
+* Simplicity should be a key goal in design and unnecessary complexity should be avoided. 
+
+
+== SOLID 
+
+* Acronym for Single responsibility, Open-closed, Liskov substitution, Interface segregation and Dependency inversion
+
+[.notes]
+--
+In computer programming, SOLID (Single responsibility, Open-closed, Liskov substitution, Interface segregation and Dependency inversion) is a mnemonic acronym introduced by Michael Feathers for the "first five principles" named by Robert C. Martin[1][2] in the early 2000s[3] that stands for five basic principles of object-oriented programming and design. The principles, when applied together, intend to make it more likely that a programmer will create a system that is easy to maintain and extend over time.[3] The principles of SOLID are guidelines that can be applied while working on software to remove code smells by causing the programmer to refactor the software's source code until it is both legible and extensible. It is part of an overall strategy of agile and adaptive programming.[3] [Wikipedia]
+--
+
+
+[.columns]
+== Single responsibility [Robert Martin]
+
+[.column.is-two-thirds]
+--
+* A class should have one and only one responsibility (i.e. only one potential change in the software's specification should be able to affect the specification of the class).
+* The classes are abstractions of the real and not the different roles played by an object. 
+--
+
+[.column.is-one-third]
+image::swiss-knife.png[align=center]
+
+[.notes]
+--
+A class should have only one reason to change
+--
+
+[.columns.is-vcentered]
+== Open/Closed principle [Bertrand Meyer]
+
+[.column.is-one-third]
+[quote]
+--
+Software entities should be open for extensions but closed for modification.
+--
+
+[.column.is-two-thirds]
+.Method `AbstractEList::equals()` from EMF
+[source,java]
+----
+  public boolean equals(Object object) {
+	// (...)
+    Iterator<?> objects = list.iterator();
+    if (useEquals()) {
+		// Compare with equals()
+ 
+    } else {
+		// Compare with "=="
+	}
+  }
+----
+
+[.notes]
+--
+* What if we need a different comparison (using hash for instance)?
+--
+
+
+[.columns.is-vcentered]
+== Liskov substitution principle [Liskov 1994]
+
+[.column.is-two-thirds]
+* Class instances can be used throughout the superclass interface, without notifying its clients.
+
+[.column.is-one-third]
+[plantuml, align=center]
+....
+class Integer
+class Real
+Real <|--Integer
+....
+
+== Interface-segregation [Robert Martin 2002]: 
+* Many client-specific interfaces are better than one general-purpose interface. 
+
+[.notes]
+--
+The interface-segregation principle (ISP) states that no client should be forced to depend on methods it does not use.[1] ISP splits interfaces which are very large into smaller and more specific ones so that clients will only have to know about the methods that are of interest to them. Such shrunken interfaces are also called role interfaces.
+--
+
+== Dependency inversion [Robert Martin 2003]
+
+* A client should depend upon abstractions and not upon concretions. 
+
+[.notes]
+--
+The dependency inversion principle refers to a specific form of decoupling software modules. When following this principle, the conventional dependency relationships established from high-level, policy-setting modules to low-level, dependency modules are inverted (i.e. reversed), thus rendering high-level modules independent of the low-level module implementation details. The principle states:[1]
+A. High-level modules should not depend on low-level modules. Both should depend on abstractions.
+B. Abstractions should not depend on details. Details should depend on abstractions.
+The principle inverts the way some people may think about object-oriented design, dictating that both high- and low-level objects must depend on the same abstraction.[2]
+--
+

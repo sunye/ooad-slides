@@ -1,0 +1,142 @@
+== Best Practices
+
+* Separate interface from implementation. 
+* Separate orthogonal concerns: do not try to connect what is independent. 
+* The “what” before the “how”. 
+** First specify what a component should do, then how it does it. 
+* Work on different abstraction levels. 
+* Use rapid prototyping.
+
+[.notes]
+-- 
+i.e., define the service to be performed at every level of abstraction before deciding which structures should be used to realize the services
+--
+
+
+
+== Distinguish specialization and aggregation
+
+image::cd-specialization-aggregation.png[]
+
+** When the choice is possible, use aggregation instead of specialization. 
+
+[.notes]
+--
+héritage = boîte blanche, agrégation = boîte noire
+s’il y a un choix, utiliser l’agrégation, car plus flexible
+--
+
+== Avoid Large (God) Classes
+
+.System composed of a class that controls everything and of several data classes.
+[link=https://refactoring.guru/smells/large-class]
+image::https://refactoring.guru/images/refactoring/content/smells/large-class-01-2x.png[align=center]
+
+== Avoid specialization  of concrete classes
+
+[.columns]
+--
+[.col-5]
+* Superclasses should be abstract. 
+
+[.col-7]
+image::abstract-classes.png[]
+--
+
+== Super-classes should not know their subclasses
+
+image::forbiden.png[align=center,width=400px]
+
+== Specialization hierarchies should be deep
+
+image::cd-java-collection-framework.png[align=center,height=800px]
+
+[.notes]
+--
+Théoriquement, les hiérarchies d’héritage doivent être profondes.
+De façon pragmatique, elles ne doivent pas avoir plus de 6 niveaux.
+6 - le nombre de classes qu’une personne arrive à garder en mémoire.
+graphe d’héritage profond car les classes doivent être spécialisées
+--
+
+== Common Properties
+
+* If two classes share the same properties but not the same behavior, those properties should be moved to a third class. 
+* The behavior related to these properties will intuitively follow them.
+
+[.notes]
+--
+la troisième classe peut être une nouvelle super-classe, ou tout simplement une autre classe. 
+TODO: ajouter un exemple.
+--
+
+== Avoid Accessor/Mutator Methods
+
+.Attributes should be hidden:
+* Setter and Getter methods are not mandatory: they prevent good design choices. 
+* Prefer private attributes rather than protected and protected rather than public. 
+
+[.notes]
+--
+Attributs cachés pour assurer l’encapsulation.
+Personnellement, je vois de plus en plus l’utilisation des Get/Set comme une mauvaise pratique qui empêche la bonne conception.
+--
+
+== Class Dependencies
+
+Clients of a class must be dependent on its public interface, but a class should not be dependent on its clients. 
+
+== Define a minimal interface for all classes
+
+.For instance:
+* `copy()`
+* `deepCopy()`
+* `equals()`
+* `fromString()`
+* `toString()`
+* etc. 
+
+[.notes]
+--
+Implement a minimal public interface which all classes understand (e.g. operations such as copy (deep versus shallow),  equality testing,  pretty printing,  parsing from a ASCII description, etc.).
+--
+
+== Classes are not Actions
+
+.Be suspicious with classes whose names are verbs:
+* they may be an operation. 
+* in some cases, they are indeed an operation (see Command and Strategy patterns). 
+
+
+== Operations
+
+* Feature envy: operations of a class should use properties (and other operations) of this same class. 
+* Common behavior of public operations should be placed in private methods. 
+
+[.notes]
+--
+En relation avec le “code smell” désire des attributs d’autrui. Si une méthode n’utilise pas les attributs de sa classe, c’est un signe qu’elle est mal placée.
+: Do not put implementation details such as common-code private functions into the public interface of a class.
+TODO: je ne me rappelle plus pourquoi une méthode privée ne doit pas modifier l’état d’un objet !
+--
+
+== Bad Practices
+
+* Depth-first design 
+* Requirement direct refinement. 
+* Potential changes misunderstanding. 
+* Design too detailed. 
+* Ambiguous design. 
+* Undocumented design decisions. 
+* Inconsistent design. 
+
+[.notes]
+--
+Depth-first design: only partially satisfy the requirements, experience is best cure for this problem
+Requirement direct refinement: leads to overly constrained, inefficient designs
+Potential changes misunderstanding: always design for extension and contraction
+Making the design too detailed: this overconstrains the implementation
+Ambiguous design: may be misinterpreted at implementation.
+Undocumented design decisions: designers become essential to implementation.
+Inconsistent design: results in a non-integratable system, because separately developed modules don’t fit together.
+-- 

@@ -1,0 +1,238 @@
+include::../common/commons.adoc[]
+
+
+= Software Engineering: A Brief Introduction
+Gerson Sunyé <gerson.sunye@univ-nantes.fr>
+
+https://sunye-g.univ-nantes.io
+
+== Agenda
+
+. Software Engineering 
+. Modern Software Complexity
+. Software Modeling
+. Software Development Process
+. Conclusion
+
+== Goals
+
+* Understand the complexity of modern software systems.
+* Preview of the recommended solution:
+** Separation of concerns.
+** Technical continuity: from models to programs.
+** Activity continuity: from requirements to delivery and then to evolution.
+
+[.impact]
+== Part I: Software Engineering
+
+[.columns]
+== The Little History
+
+[.column.is-two-thirds]
+--
+* In 1843, Ada Lovelace translates Frederico Luigi de Menabrea’s paper “Sketch of the Analytical Engine Invented by Charles Babbage”, adding several notes.
+* Note G describes a detailed algorithm for computing Bernoulli’s numbers with the analytical engine.
+--
+
+[.column.is-one-third]
+--
+.Ada Lovelace
+[link=https://en.wikipedia.org/wiki/Ada_Lovelace] 
+image::https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ada_Lovelace_portrait.jpg/440px-Ada_Lovelace_portrait.jpg[]
+--
+
+[.notes]
+--
+* the commented translation is 3x bigger than the original.
+--
+
+[%notitle]
+== Note G
+
+.Lovelace's diagram from "note G", the first published computer algorithm
+[link=https://en.wikipedia.org/wiki/Ada_Lovelace#/media/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg]
+image::http://www.sophiararebooks.com/pictures/3544a.jpg[size=contain, align="center"]
+
+== The First Computer Programmer
+
+* Ada translated well known formulae into an implementable algorithm. 
+* This activity is the core of the software engineering process.
+
+[.notes]
+--
+* age 14: Measles (rougeole) and invalid
+* age 29: Mental and physical breakdown
+* Gambling habit: looses family fortune - 3. Tried to use mathematical skills to beat the odds at the horse tracks, she managed to gamble away her husband's family fortune. 
+* Drug addictions (alcohol, opium, morphine)
+* age 36: Dies of cancer
+--
+
+== Definition of Software Engineering
+
+[quote, Software Engineering Body of Knowledge]
+Software engineering (SE) is the application of a systematic, disciplined, quantifiable approach to the design, development, operation, and maintenance of software, and the study of these approaches; that is, the application of engineering to software <<SWEBOK>>
+
+[.notes]
+--
+First appeared in the 1968 NATO Software Engineering Conference (to provoke thought regarding the perceived "software crisis" at the time).
+--
+
+
+== A Systematic Approach
+
+[quote]
+An approach that follows a method, with rigor and precision
+
+[.notes]
+--
+Done according to a fixed plan.
+--
+
+== A Disciplined Approach
+
+[quote]
+An approach that shows a controlled form of behavior
+
+== A Quantifiable Approach
+
+[quote]
+An approach that can be measured: from the input until the output 
+
+[.notes]
+--
+* measures the quality
+--
+
+
+== Software Engineering Approach
+
+.UML Activity Diagram
+image::software-engineering-approach.png[]
+
+
+== Software Engineering Activities
+
+Domain Analysis:: Understand the problem domain
+Requirement Specification:: Decide the boundaries and the features of the software
+Design:: Conception of the struct of the software solution
+Construction:: Translate the design into code
+Validation:: Check that the software does what it is supposed to do
+Evolution:: change the software according to new needs and environment
+
+[.columns]
+== Software Engineering Task 
+
+--
+[.column.is-three-thirds]
+* *Describe*: requirements, design, specification, documentation...
+* *Implement*: modeling, programming
+* *Assess*: testing and other V&V techniques
+* *Manage*: plans, schedules, communication, reviews
+* *Operate*: deployment, installation, operation.
+--
+
+[.column.is-one-third]
+--
+image::software-engineering-activities.png[]
+--
+
+
+[.columns.is-vcentered]
+== Software Engineering Components
+
+[.column.is-one-half]
+--
+.SE Components, <<Ghezzi>>
+image::ghezzi.png[width=200%, align=right]
+--
+
+[.column.is-one-half]
+--
+* *Principles*: Foundations of software engineering: decomposition, abstraction, generality, reuse, etc.
+* *Techniques*: Best practices, reuse techniques.
+* *Methods*: Guidelines and rules for activity organization.
+* *Tools*: Support the automatization of techniques and methods.
+-- 
+
+ 
+[.impact]
+== Part II: Modern Software Complexity
+
+include::{includedir}/modern-software.adoc[]
+
+[.impact]
+== Part III: Model-Based Software Engineering
+[.notes]
+--
+* Question: Is using code to represent complex systems the correct solution?
+--
+
+include::{includedir}/mbse.adoc[]
+
+[.impact]
+== Part IV: Software Development Processes
+
+include::{includedir}/development-process.adoc[]
+ 
+[.impact]
+== Conclusion
+
+== Models rather than Code
+
+* A model is a simplification (abstraction) of the reality.
+* We build models to better understand a system behavior.
+* We need to model complex systems because we are unable to understand them globally. 
+* The code does not simplify the reality.
+
+== Best Practices
+  
+* Develop software iteratively
+* Manage requirements
+* Use component-based architectures
+* Visually model software
+* Verify software quality
+* Control changes to software
+
+=== Develop Software Iteratively  
+
+Given today’s sophisticated software systems, it is not possible to sequentially first define the entire problem, design the entire solution, build the software and then test the product at the end. An iterative approach is required that allows an increasing understanding of the problem through successive refinements, and to incrementally grow an effective solution over multiple iterations. The Rational Unified Process supports an iterative approach to development that addresses the highest risk items at every stage in the lifecycle, significantly reducing a project’s risk profile. This iterative approach helps you attack risk through demonstrable progress frequent, executable releases that enable continuous end user involvement and feedback. Because each iteration ends with an executable release, the development team stays focused on producing results, and frequent status checks help ensure that the project stays on schedule. An iterative approach also makes it easier to accommodate tactical changes in requirements, features or schedule.
+
+=== Manage Requirements 
+
+The Rational Unified Process describes how to elicit, organize, and document required functionality and constraints; track and document tradeoffs and decisions; and easily capture and communicate business requirements. The notions of use case and scenarios proscribed in the process has proven to be an excellent way to capture functional requirements and to ensure that these drive the design, implementation and testing of software, making it more likely that the final system fulfills the end user needs. They provide coherent and traceable threads through both the development and the delivered system.
+
+=== Use Component-based Architectures 
+
+The process focuses on early development and baselining of a robust executable architecture, prior to committing resources for full-scale development. It describes how to design a resilient architecture that is flexible, accommodates change, is intuitively understandable, and promotes more effective software reuse. The Rational Unified Process supports component-based software development. Components are non-trivial modules, subsystems that fulfill a clear function. The Rational Unified Process provides a systematic approach to defining an architecture using new and existing components. These are assembled in a well-defined architecture, either ad hoc, or in a component infrastructure such as the Internet, CORBA, and COM, for which an industry of reusable components is emerging.
+
+=== Visually Model Software
+
+The process shows you how to visually model software to capture the structure and behavior of architectures and components. This allows you to hide the details and write code using “graphical building blocks.” Visual abstractions help you communicate different aspects of your software; see how the elements of the system fit together; make sure that the building blocks are consistent with your code; maintain consistency between a design and its implementation; and promote unambiguous communication. The industry- standard Unified Modeling Language (UML), created by Rational Software, is the foundation for successful visual modeling.
+
+=== Verify Software Quality 
+
+Poor application performance and poor reliability are common factors which dramatically inhibit the acceptability of today’s software applications. Hence, quality should be reviewed with respect to the requirements based on reliability, functionality, application performance and system performance. The Rational Unified Process assists you in the planning, design, implementation, execution, and evaluation of these test types. Quality assessment is built into the process, in all activities, involving all participants, using objective measurements and criteria, and not treated as an afterthought or a separate activity performed by a separate group.
+
+=== Control Changes to Software 
+
+The ability to manage change is making certain that each change is acceptable, and being able to track changes is essential in an environment in which change is inevitable. The process describes how to control, track and monitor changes to enable successful iterative development. It also guides you in how to establish secure workspaces for each developer by providing isolation from changes made in other workspaces and by controlling changes of all software artifacts (e.g., models, code, documents, etc.). And it brings a team together to work as a single unit by describing how to automate integration and build management.
+
+
+== Conclusion
+
+* Software engineering is the application of engineering principles to software development. 
+* Software Systems are becoming bigger and more complex: real-time, distributed, large, critical, embedded, pervasive, dynamic, adaptive, scalable, elastic, etc.
+* Model-based software engineering uses models and concerns to allow abstraction and master the complexity of modern software.
+
+[bibliography]
+== References
+
+- [[[SWEBOK]]] P. Bourque and R.E. Fairley, eds., Guide to the Software Engineering Body of Knowledge, Version 3.0, IEEE Computer Society, 2014; https://www.computer.org/education/bodies-of-knowledge/software-engineering[www.swebok.org].
+
+- [[[Ghezzi]]] Carlo Ghezzi, Mehdi Jazayeri, and Dino Mandrioli. Fundamentals of Software Engineering, 2nd edition. 2002.
+
+- [[[Rothenberg]]] Jeff Rothenberg, The Nature of Modeling, 1989.
+
+- [[[Royce]]] Winston W. Royce, Managing the Development of Large Software Systems, 1970.
+
+- [[[Bohem]]] Barry Boehm, Spiral Development: Experience, Principles, and Refinements.  Edited by Wilfred J. Hansen. Spiral Development Workshop February 9, 2000. http://www.sei.cmu.edu/reports/00sr008.pdf[Carnegie Mellon University].
