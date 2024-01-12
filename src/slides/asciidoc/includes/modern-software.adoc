@@ -51,7 +51,7 @@ image::historic-loc.jpg[heigh=800px]
 * Safety-Critical Systems
 
 .Tesla model S, more than 200 million lines of code
-image::tesla-model.png[align="center"]
+image::tesla-model-s.png[align="center"]
 
 == Reusability
 
