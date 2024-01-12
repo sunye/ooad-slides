@@ -51,7 +51,7 @@ image::historic-loc.jpg[heigh=800px]
 * Safety-Critical Systems
 
 .Tesla model S, more than 200 million lines of code
-image::http://images.car.bauercdn.com/pagefiles/71142/1040x0/tesla_model_s_tech_2.jpg[align="center"]
+image::tesla-model.png[align="center"]
 
 == Reusability
 
@@ -61,7 +61,7 @@ image::samsung2014.jpg[]
 [.notes]
 --
 * In 2015, Samsung released 56 smartphones
-* Most of them will be available for more than10 years
+* Most of them will be available for more than 10 years
 * Strong need for reusability
 --
 
