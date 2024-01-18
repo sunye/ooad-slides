@@ -15,7 +15,7 @@
 :sectids!:
 //:revealjs_plugins: src/js/revealjs-plugins.js
 :imagesdir: images
-:includedir: include
+:includedir: includes
 :docinfo: shared
 :docinfodir: ../html 
 :icons: font
