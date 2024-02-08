@@ -16,7 +16,7 @@ slides:
     paths:
       - build/
 
-slides:
+book:
   stage: build
   script:
     - make book
