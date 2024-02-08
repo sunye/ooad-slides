@@ -1,0 +1,148 @@
+== Introduction
+
+ifdef::slides[]
+* Use cases are a fundamental concept of object-oriented development methods
+* They describe *system functionnalities* from *user viewpoints*
+* The compilation of all Use Cases describes the whole system behavior 
+
+{empty} +
+{empty} +
+endif::[]
+
+ifdef::book[]
+A Use case is a fundamental concept of object-oriented development methods,
+it describes a functionality from a particular point-of-view.
+In essence, it is a collection of related activities,
+describing a _piece_ of the system.
+They describe a system from an external usage viewpoint.
+endif::[]
+
+[.block]
+****
+Informally, use cases are *text stories* of some actor using a system to meet goals.
+****
+
+== Use Case Models
+
+[CAUTION]
+==== 
+Use cases are text documents, not diagrams! 
+
+Use Case modeling is primarily an act of writing text, not drawing diagrams
+====
+
+* Use Case models represents a system in terms of Actors, Scenarios, and Use Cases
+
+== Actors, Scenarios, and Use Cases
+
+.Actors
+* An actor is something with behavior: a person, a computer system, or an organization; for example
+* Actors represent *roles* that users adopt
+* Actors *are not* Users: a same user may have different roles
+
+.Scenarios
+* A scenario is a specific sequence of actions and interactions between actors and the system
+* Also called an «Use Case Instance»
+
+ifdef::book[]
+Informally, a use case is a collection of related success and failure scenarios that describe an actor using a system to achieve a goal.
+endif::[]
+
+[.columns.is-vcentered]
+== Why Use Cases?
+
+[.column]
+.In Domain Analysis
+* Use Cases represent interactions between *real-world* objects.
+
+[.column]
+.In Requirement Specification:
+* A Use Case is a particular way of using a *System*.
+* A set of interactions between a *System* and one or more *Actors*.
+
+////
+== What Are Use Cases? (2/2)
+
+.In both activities:
+* Use Cases are represented by UML Interaction Diagrams (called *scenarios* in domain analysis).
+////
+
+[.columns.is-vcentered]
+== Use Cases for Domain Analysis
+
+[.column]
+[{plantuml}]
+....
+allowmixing
+
+actor "Teacher" as teacher
+actor "Student" as student
+class "Classroom" as classroom
+
+usecase "Teaches" as teaches
+
+student - teaches
+teaches - teacher
+teaches -- classroom
+....
+
+[.column]
+.The compilation of all Use Cases describes the domain behavior «as is»
+* They describe a set of interactions between between domain objects
+
+
+[.columns.is-vcentered]
+== Use Cases for Requirement Specification
+
+[.column]
+--
+.Use Case Diagram
+[{plantuml}]
+....
+left to right direction
+
+package System {
+    usecase "Schedule Course" as schedule
+    usecase "Announce Exam" as exam
+}
+
+actor "Teacher" as teacher
+
+teacher -- schedule
+teacher -- exam
+....
+
+[.block]
+****
+The compilation of all Use Cases prescribes informally the services that should be provided by the System.
+****
+--
+
+[.column]
+--
+.Use Cases
+* They provide a description of the functional requirements.
+* They can drive the progression of an iterative development model.
+--
+
+////
+[.columns.is-vcentered]
+== Identifying Actors
+
+[.column]
+[{plantuml}]
+....
+left to right direction
+skinparam actorStyle Hollow
+
+actor Student
+actor Teacher
+actor Manager
+....
+
+[.column]
+* Actors represent *roles* that users adopt
+* Actors *are not* Users: a same user may have different roles
+////
+
+

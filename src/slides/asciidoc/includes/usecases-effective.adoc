@@ -1,0 +1,159 @@
+== Effective Use Cases 
+
+* Technique for describing *Use Cases* in a textual format
+* Proposed by Alistair Cockburn in 2000 <<Cockburn>>
+* Useful for: 
+** Domain analysis 
+** Functional requirement specification
+
+[TIP]
+.Main idea
+====
+A Use Case is a text: writing good Use Cases is a question of _style_.
+====
+
+== Cockburn Template
+
+Cockburn proposes a template for modeling use cases. This template has several parts.
+
+.Template parts
+. A set of *Headers*
+. Sucess and Failure *Conditions*
+. A set of *Actors*
+. A *Trigger*
+. A *Main Scenario*
+. A set of scenario *Extensions*
+
+== Use Case Headers
+
+[cols="30s,70n",options="header", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| #
+| Use Case number (identifier)
+| Use Case	
+| Name: it should be the goal as a short active verb phrase
+| Goal in Context 
+| A longer statement of the goal, if needed
+| Scope	
+| What system is being considered black-box under development
+| Level	
+| One of: Summary, Primary task, Subfunction
+| Priority{empty}footnote:requirements[Requirements only]	| How critical to the system / organization
+| Frequency{empty}footnote:requirements[]	| How often it is expected to happen
+| Performance Target{empty}footnote:requirements[]	| The amount of time this use case should take
+|===
+
+== Success and Failure Conditions
+
+[cols="30s,70n",options="header", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Success End Condition	
+| What should be verified after the Use Case 
+| Failed End Condition	
+| A condition that states that the Use Case has failed
+|===
+
+== Actors
+
+[cols="30s,70n",options="header", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Primary Actor 
+| A role name for the primary actor, or description
+
+| Channel to primary actor{empty}footnote:requirements[Requirements Only]
+| How the primary actor is contacted
+
+| Secondary Actors
+| Other concerned actors
+|===
+
+
+== Use Case Trigger
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Trigger	| Event that triggers this Use Case
+| Pre-conditions | The state of the system and its surroundings that is required before the use case starts.
+| Post-conditions | The state of the system should be  after the use case ends.
+|===
+
+== Main Success Scenario
+
+IMPORTANT: The most important part !
+
+{empty} +
+{empty} +
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+|Main success scenario	
+a|
+. Description of Initial Action
+** Description of a parallel sub-action
+** Description of another parallel sub-action 
+. Description of Action 2
+. (…)
+. Description of the Last Action
+|===
+
+
+== Use Case Extensions
+
+.Extension
+* An extension is an optional step that can be added to the main scenario
+* They describe *conditional behaviors* in the main scenario
+
+{empty} +
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Extensions	
+a|
+. <condition> : <action or use-case>
+. <condition> : <action or use-case>
+|===
+
+== Use Case Variations
+
+.A variation either
+* describes some choices available for a given step in the main scenario, or
+* replaces one or more steps in the main scenario with something else.
+
+{empty} +
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Variations	
+a| . <action or use-case>
+   . <action or use-case>
+|===
+
+== Relationships between Use Cases
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+|Superordinate Use Case	| optional, name of use case that includes this one
+|Subordinate Use Cases	| optional, depending on tools, links to sub.use cases
+|===
+
+
+== Other Items
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|*Item* |*Description* 
+| Open Issues	| Unanswered questions
+| Schedule{empty}footnote:requirements[Requirements Only]	
+| Date or Release version
+| Constraints	|
+| Annexes	
+| References to documents that help understanding this Use Case
+|===

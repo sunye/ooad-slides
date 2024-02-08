@@ -1,0 +1,108 @@
+== Main Scenario Example
+
+.Main Success Scenario	
+. Buyer calls in with a purchase request.
+. Company captures buyer's name, address, requested goods, etc.
+. Company gives buyer information on goods, prices, delivery dates, etc.
+. Buyer signs for order.
+. Company creates order, ships order to buyer.
+. Company ships invoice to buyer.
+. Buyers pays invoice.
+
+== Extension Points
+
+.Extension Example
+* 3a. Company is out of one of the ordered items:
+* 3a1. Renegotiate order.
+* 4a. Buyer pays directly with credit card:
+* 4a1. Take payment by credit card (use case 44)
+* 7a. Buyer returns goods:
+* 7a. Handle returned goods (use case 105)"
+
+
+== Variations
+
+.Variation Examples
+* 1. Buyer may use phone in, fax in, use web order form, electronic interchange
+* 7. Buyer may pay by cash or money order check
+
+== Use Case Headers
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+| # | 5
+| Use Case | Buy Goods
+| Goal in Context | Buyer issues request directly to our company, expects goods shipped and to be billed.
+| Scope	| Company
+| Level	| Summary
+| Priority	| top
+| Frequency	| 200/day
+| Performance Target | 5 minutes for order, 45 days until paid.
+|===
+
+
+== Success and Failure Conditions
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+|Success End Condition |	Buyer has goods, we have money for the goods.
+|Failed End Condition | We have not sent the goods, Buyer has not spent the money.
+|===
+
+== Actors
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+| Primary Actor	  | Buyer, any agent (or computer) acting for the customer.
+| Channel to primary actor	| May be phone, file or interactive.
+| Secondary Actors | Credit Card company, the Company, bank, shipping service
+|===
+
+== Trigger
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+| Trigger	| Purchase request comes in.
+| Pre-conditions	| We know Buyer, his address, etc.
+| Post-conditions |
+|===
+
+== Relationships between Use Cases
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+| Superordinate Use Case	| Manage customer relationship (use case 2)
+| Subordinate Use Cases	
+a| 
+* Create order (use case 15)
+* Take payment by credit card (use case 44)
+* Handle returned goods (use case 105)
+|===
+
+[plantuml,,svg,align=center,width=800,pdfwidth=400]
+....
+usecase "2 - Manage customer relationship" as UC2
+usecase "5 - Buy Goods" as UC5
+usecase "15 - Create Order" as UC15
+usecase "44 - Take payment by Credit Card" as UC44
+usecase "105 - Handle returned goods" as UC105
+
+UC2 -> UC5  : << includes >>
+UC5 --> UC15 : << includes >>
+UC5 --> UC44 : << includes >>
+UC5 --> UC105 : << includes >>
+....
+
+
+== Other Items
+
+[cols="30s,70n", frame=sides, role="font-size-64"]
+|===
+| Open Issues	
+a| 
+* What happens if we have part of the order?
+* What happens if credit card is stolen?
+| Schedule	Due Date: | release 1.0
+| Constraints	|
+| Annexes |
+|===

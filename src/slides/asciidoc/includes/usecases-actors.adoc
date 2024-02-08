@@ -1,0 +1,80 @@
+[.columns.is-vcentered]
+== Identifying Actors
+
+[.columns.is-one-quarter]
+--
+[plantuml,,svg,width=400px]
+....
+:Manager:
+:Cashier:
+....
+--
+
+[.column]
+--
+.Actors and Users
+* Actors and Users are different concepts
+* The same user can play different roles
+**  e.g. Owen is a _manager_ but can also play the role of _cashier_
+* Actors are not necessarily a human being
+** e.g. a ticket dispenser can be seen as an actor
+--
+
+== Actor Kinds
+
+Primary actor:: Any one or thing that triggers an interaction with the system to have his goals fulfilled (e.g. client, cashier)
+Supporting actor{empty}footnote:[aka Secondary Actor]:: Any one or thing that provides a service to the system (e.g. high-speed printer, a web service, or humans that have to do some research)
+Offstage actor:: Any one or thing that has an interest in the behavior of the use case, but is not primary nor supporting (e.g. manager, director)
+External system:: Another system needed by the use case (e.g. Credit Card Company)
+
+== Relationships between Actors
+
+The only relationship between actors is the *generalization* relationship
+
+--
+.Actor Case B specializes Actor A
+[{plantuml}]
+....
+:Super Actor: as A
+:Sub Actor: as B
+A <|-- B 
+
+note left of A
+   Base/General Actor
+endnote
+
+note left of B
+    Specialized Actor
+endnote
+....
+--
+
+[.notes]
+--
+External relationships between actors are not modeled.
+--
+
+[.columns.is-vcentered]
+== Relationships between Actors and Use Cases
+
+[.column.is-one-third]
+--
+.Associations between Actors and Use Cases
+[{plantuml}]
+....
+:Professor:
+:Student:
+usecase "Conduct Oral Exam" as exam
+Professor -left- exam
+Student "[1..3]" -right- exam 
+....
+--
+
+[.column]
+--
+.Associations
+* Actors are connected with use cases via *associations*
+* Every actor must communicate with at least one use case
+* Associations are always binary
+* The may have *multiplicities*
+--

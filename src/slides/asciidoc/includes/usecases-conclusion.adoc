@@ -1,0 +1,62 @@
+
+
+
+== Iterate
+
+* Good Use Cases need several iterations.
+** It is virtually impossible to write a complete Use Case at once. 
+** Use first versions as a base for discussions and improvements. Compare models.
+* Stop before reaching perfection.
+
+
+[.notes]
+-- 
+Discuss with clients, colleagues, etc.
+Know when to stop before reaching perfection:
+consideration quality (accuracy level), costs, deadlines.
+enslavement to the development process.
+--
+
+== Main Scenario
+
+.Tips
+* Focus on the main scenario.
+* *Avoid conditionals*: put alternative behaviors in the extensions, rather than in if statements in the main body.
+* Make sure the actor is visible in each step.
+* Write full sentences with active verb phrases, in the present tense.
+
+== Cockburn's Writing Reminders
+
+. Start from the top and create a coherent story line. 
+. Name the use cases with short verb phrases that announce the goal to be achieved.
+. Be concise yet pertinent (avoid long documents).
+
+
+[%notitle]
+== Cockburn's Writing Reminders 2
+
+[start=6]
+
+. Identify the correct goal.
+. Include sub use cases, use UML «include» relationships to represent them.
+. Start from the trigger, continue until the goal is delivered or abandoned.
+
+
+
+== Describing Functional Requirements
+
+.Functional Requirements
+* Aim quality targets: costs, deadlines, etc.
+
+* Use Cases and User Interfaces (UI) should be different, independent things.
+** Use storyboards (or other techniques) to model UI.
+** Avoid UI related actions. 
+*** For instance: "The user chooses in the List Box and clicks on the Validate button".
+
+IMPORTANT: Keep the GUI out!
+
+
+[bibliography]
+== References
+
+* [[[Cockburn]]] Alistaire Cockburn. "Writing Efective Use Cases". Addison Wesley, 2000.

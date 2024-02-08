@@ -1,0 +1,56 @@
+include::./includes/commons.adoc[]
+:plantuml: plantuml,,svg,align=center,width=400
+= Use Cases
+
+[.authors]
+****
+[.author]
+--
+
+[.name]
+*https://sunye-g.univ-nantes.io[Gerson Sunyé]*
+--
+[.institution]
+https://naomod.github.io[Nantes Software Modeling Group]
+
+LS2N -- Nantes Université
+****
+
+include::{includedir}/usecases-outline.adoc[]
+
+[#introduction]
+[.impact]
+== Introduction
+
+include::{includedir}/usecases-introduction.adoc[]
+
+[#usecases]
+[.impact]
+== Use Cases
+
+include::{includedir}/usecases-usecases.adoc[]
+
+[#actors]
+[.impact]
+== Actors
+
+include::{includedir}/usecases-actors.adoc[]
+
+[#effective]
+[.impact]
+== Effective Use Cases
+
+include::{includedir}/usecases-effective.adoc[]
+
+
+[#template]
+[.impact]
+== Cockburn Template Example
+
+include::{includedir}/usecases-example.adoc[]
+
+[.impact]
+== Conclusion
+
+include::{includedir}/usecases-conclusion.adoc[]
+

@@ -1,0 +1,7 @@
+== Outline
+
+. xref:introduction[Introduction]
+. xref:usecases[Use Cases]
+. xref:actors[Actors]
+. xref:effective[Effective Use Cases]
+. xref:template[Template Example]

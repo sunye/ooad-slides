@@ -1,0 +1,126 @@
+
+[.columns.is-vcentered]
+== Identifying Use Cases
+
+[.column.is-one-half]
+--
+.Use Cases are complex operations.
+* They are described by *several interactions*.
+* Typically, *CRUDS are bad choices*: simple operations, realized by the same actor to reach a single goal within the same security level.
+--
+
+[.column]
+--
+.Bad Choices
+[{plantuml}]
+....
+left to right direction
+actor "Email User" as user
+package "Email Client" as client {
+    usecase "Create Email" as create
+    usecase "Read Email" as read
+    usecase "Update Email" as update
+    usecase "Delete Email" as delete
+}
+user -- create
+user -- read
+user -- update
+user -- delete
+....
+--
+
+
+[.columns.is-vcentered]
+== Use Cases should be named using the domain terminology
+
+[.column.is-one-third]
+--
+.Use Case Named using Domain Terminology
+[{plantuml}, role="font-size-32"]
+....
+left to right direction
+actor "Email User" as user
+package "Email Client" as client {
+    usecase "Write Email" as write
+    usecase "Process Email" as process
+}
+user -- write
+user -- process
+....
+--
+
+[.column.is-one-half]
+--
+* Differentiate Use Case from interactions.
+* An Use Case is a set of interactions.
+* An interaction can be seen as an instance of an Use Case (Class/Object analogy).
+--
+
+[.columns.is-vcentered]
+== Relationships between Use Cases
+
+[.column.is-one-third]
+--
+.Use Case Superordinate includes Use Case Subordinate
+[{plantuml}]
+....
+usecase "Superordinate" as A
+usecase "Subordinate" as B
+A ..> B : <<include>>
+
+note left of A
+   Base Use Case
+endnote
+
+note left of B
+    Included Use Case
+endnote
+....
+--
+
+[.column]
+--
+.Inclusion
+* The behavior of one use case (`Subordinate`) is integrated in the behavior of another use case (`Superordinate`)
+--
+
+[%notitle]
+[.columns]
+== Relationships between Use Cases (2/2)
+
+[.column.is-one-third]
+--
+.Use Case B extends Use Case A
+[{plantuml}]
+....
+usecase A
+usecase B
+A <.. B : <<extend>>
+
+note left of A
+   Base Use Case
+endnote
+
+note left of B
+    Extending Use Case
+endnote
+....
+--
+
+[.column]
+--
+.Extension
+* The behavior of one use case (`A`) is specialized in another use case (`B`)
+--
+
+[.notes]
+--
+Internal communications between use cases are not modeled.
+--
+
+== Use Case Description
+
+* Use Cases are essentially text.
+* They can follow different templates:
+** Rational Unified Process.
+** Cockburn.
