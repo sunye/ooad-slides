@@ -5,6 +5,7 @@ variables:
 
 stages:
   - build
+  - check
   - deploy
   
 slides:
@@ -14,6 +15,18 @@ slides:
   artifacts:
     paths:
       - build/
+
+check-links:
+  stage: check
+  image: 
+    name: ghcr.io/linkchecker/linkchecker:latest
+    entrypoint: [""]
+  script:
+    - cd build/site
+    - linkchecker --ignore-url 'https://fonts.googleapis.com/.*' 
+          --ignore-url 'https://cdnjs.cloudflare.com/.*'    
+          --ignore-url '.*reveal.js.*'    
+          index.html
 
 pages:
   stage: deploy
