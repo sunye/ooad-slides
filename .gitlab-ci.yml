@@ -42,6 +42,7 @@ pages:
   script:
    - mkdir -p public
    - rsync -r build/site/ public
+   - rsync -r build/book/ public
   artifacts:
     paths:
       - public
