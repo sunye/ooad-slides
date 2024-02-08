@@ -34,7 +34,6 @@ image::https://i.creativecommons.org/l/by-nc/4.0/88x31.png[]
 .Techniques
 * link:effective-usecases.html[Effective Use Cases]
 * link:https://naomod.univ-nantes.io/patterns/#/[Software Patterns]
-* link:frameworks.html[Application Frameworks]
 --
 
 [.column.is-one-third]

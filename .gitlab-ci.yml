@@ -24,6 +24,7 @@ check-links:
   script:
     - cd build/site
     - linkchecker --ignore-url 'https://fonts.googleapis.com/.*' 
+          --verbose
           --ignore-url 'https://cdnjs.cloudflare.com/.*'    
           --ignore-url '.*reveal.js.*'    
           index.html
