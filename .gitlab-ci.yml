@@ -16,6 +16,14 @@ slides:
     paths:
       - build/
 
+slides:
+  stage: build
+  script:
+    - make book
+  artifacts:
+    paths:
+      - build/
+
 check-links:
   stage: check
   image: 

@@ -82,7 +82,6 @@ elle permet la transformation des besoins des utilisateurs en un artefact logici
 .Diagramme d'activités UML - Le processus d'ingénierie vu comme une activité UML
 [plantuml,align="center",width=200px]
 ----
-
 partition "Software Engineering Approach" {
 	start
 	: User Needs |
@@ -128,7 +127,7 @@ La <<fig:composants-gl>> résume le lien entre les différents constituants du G
 
 [[fig:composants-gl]]
 .Différents constituants du Génie logiciel, <<Ghezzi>>
-image::ghezzi.png[width=200px, align=center]
+image::ghezzi.png[pdfwidth=300, align=center]
 
 Les principes sont la base du génie logiciel: décomposition, abstraction, cohésion, etc.
 Les techniques englobent les bonnes pratiques, comme les cas d'utilisation effectifs, 

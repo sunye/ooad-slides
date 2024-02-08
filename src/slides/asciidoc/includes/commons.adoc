@@ -19,9 +19,6 @@
 :docinfo: shared
 :docinfodir: ../html 
 :icons: font
-:plantuml-config: {includedir}/plantuml.config
-:plantuml-includedir: ../../plantuml/
-:plantumldir: ../../plantuml/
 :Author:    Gerson Sunyé
 :Email:     gerson.sunye@univ-nantes.fr
 :Date:      December 2023

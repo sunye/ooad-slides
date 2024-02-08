@@ -5,14 +5,13 @@ Gerson Sunyé <gerson.sunye@univ-nantes.fr>
 [.vspace-30]
 
 [.institution]
-University of Nantes – LS2N, France
+University of Nantes -- LS2N, France
 
 
 == About this Lecture
 
-The slides sources from this presentation are available on https://gitlab.univ-nantes.fr/naomod/ooad/slides[GitLab].
+The slides sources from this presentation are available on https://gitlab.univ-nantes.fr/gl/analysis/slides[GitLab].
 
-You can contact me at {email} and follow me on https://twitter.com/sunye[Twitter].
 
 == License
 
@@ -32,7 +31,7 @@ image::https://i.creativecommons.org/l/by-nc/4.0/88x31.png[]
 * link:software-engineering.html[Brief Introduction to Software Engineering]
 
 .Techniques
-* link:effective-usecases.html[Effective Use Cases]
+* link:usecases.html[Use Cases]
 * link:https://naomod.univ-nantes.io/patterns/#/[Software Patterns]
 --
 

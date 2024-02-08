@@ -5,4 +5,8 @@
     position: relative;
 }
 
+div.imageblock + div.title {
+    font-size: 32px
+  }  
+
   

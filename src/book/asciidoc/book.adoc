@@ -1,9 +1,9 @@
 :doctype: book
 :sectnums: true
-:includedir: ../../slides/asciidoc/includes/
+:includedir: ../../slides/asciidoc/includes
 :xrefstyle: short 
-:plantuml-config: ../common/plantuml.config
 :icons: font
+:plantuml: plantuml,,svg,align=center,width=200
 
 = Analyse du domaine et spécification des exigences
 
@@ -11,9 +11,37 @@ Gerson Sunyé
 gerson.sunye@univ-nantes.fr
 https://sunye-g.univ-nantes.io
 
-== Part I - Introduction
+== Introduction
  
 include::introduction.adoc[leveloffset=+2]
+
+
+== Use Cases
+
+=== Introduction
+
+include::{includedir}/usecases-introduction.adoc[leveloffset=+2]
+
+=== Use Cases
+
+include::{includedir}/usecases-usecases.adoc[leveloffset=+2]
+
+=== Actors
+
+include::{includedir}/usecases-actors.adoc[leveloffset=+2]
+
+=== Effective Use Cases
+
+include::{includedir}/usecases-effective.adoc[leveloffset=+2]
+
+=== Cockburn Template Example
+
+include::{includedir}/usecases-example.adoc[leveloffset=+2]
+
+=== Conclusion
+
+include::{includedir}/usecases-conclusion.adoc[leveloffset=+2]
+
 //include::../../slides/asciidoc/design.adoc[leveloffset=+1]
 
 ////
