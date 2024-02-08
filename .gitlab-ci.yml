@@ -1,5 +1,8 @@
 image: docker-registry.univ-nantes.fr/sunye-g/docker-asciidoctor-revealjs:latest
 
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+
 stages:
   - build
   - deploy
