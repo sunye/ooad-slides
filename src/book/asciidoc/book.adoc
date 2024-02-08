@@ -5,15 +5,15 @@
 :plantuml-config: ../common/plantuml.config
 :icons: font
 
-= Analyse et conception de logiciels
+= Analyse du domaine et spécification des exigences
 
 Gerson Sunyé 
 gerson.sunye@univ-nantes.fr
 https://sunye-g.univ-nantes.io
 
-= Part I - Introduction
+== Part I - Introduction
  
-include::introduction.adoc[leveloffset=+1]
+include::introduction.adoc[leveloffset=+2]
 //include::../../slides/asciidoc/design.adoc[leveloffset=+1]
 
 ////

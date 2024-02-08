@@ -1,0 +1,6 @@
+[submodule "resources/defaults"]
+	path = resources/defaults
+	url = https://gitlab.univ-nantes.fr/gl/defaults.git
+[submodule "resources/antora-workbook-theme"]
+	path = resources/antora-workbook-theme
+	url = https://gitlab.univ-nantes.fr/gl/antora-workbook-theme.git

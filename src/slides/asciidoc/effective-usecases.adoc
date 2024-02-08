@@ -1,9 +1,6 @@
 include::./includes/commons.adoc[]
 = Effective Use Cases
 
-[.subtitle]
-MLE 2022 -- October 2022
-
 [.authors]
 ****
 [.author]

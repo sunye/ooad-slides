@@ -4,19 +4,19 @@ stages:
   - build
   - deploy
   
-build:
+slides:
   stage: build
   script:
     - make slides
   artifacts:
     paths:
-      - target/site
+      - build/
 
 pages:
   stage: deploy
   script:
    - mkdir -p public
-   - rsync -r target/site/ public
+   - rsync -r build/site/ public
   artifacts:
     paths:
       - public
