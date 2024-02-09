@@ -18,7 +18,7 @@ Cockburn proposes a template for modeling use cases. This template has several p
 
 .Template parts
 . A set of *Headers*
-. Sucess and Failure *Conditions*
+. Success and Failure *Conditions*
 . A set of *Actors*
 . A *Trigger*
 . A *Main Scenario*
